@@ -71,9 +71,9 @@
 }
 
 .spatial-star {
-  color: #d4af37;
+  color: #ff9646;
   font-size: 1.35rem;
-  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+  filter: drop-shadow(0 0 8px rgba(255, 150, 70, 0.45));
 }
 
 .review-achievement-tag {
@@ -84,7 +84,7 @@
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.04);
-  color: #c59b27;
+  color: #d6560e;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.04);
 }
 
@@ -109,15 +109,15 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #d4af37 0%, #d4d4d8 100%);
+  background: linear-gradient(135deg, #ff9646 0%, #d4d4d8 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #09090b;
+  color: #030103;
   font-weight: 800;
   font-size: 1.25rem;
   font-family: var(--font-heading);
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 20px rgba(255, 150, 70, 0.35);
 }
 
 .author-details {
@@ -157,8 +157,8 @@
 
 .pagination-spatial-pill.active {
   width: 52px;
-  background: linear-gradient(90deg, #d4af37, #c59b27);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+  background: linear-gradient(90deg, #ff9646, #d6560e);
+  box-shadow: 0 0 15px rgba(255, 150, 70, 0.5);
 }
 
 .pagination-spatial-pill:hover:not(.active) {

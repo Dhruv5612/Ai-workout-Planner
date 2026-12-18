@@ -29,14 +29,14 @@
 .premium-lock-icon {
   font-size: 3.2rem;
   margin-bottom: 1rem;
-  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+  filter: drop-shadow(0 0 20px rgba(255, 150, 70, 0.5));
 }
 
 .premium-overlay-content h3 {
   font-size: 1.8rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #d4af37, #c59b27);
+  background: linear-gradient(135deg, #ff9646, #d6560e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -59,7 +59,7 @@
 }
 
 .premium-preview h4 {
-  color: #d4af37;
+  color: #ff9646;
   font-size: 0.95rem;
   margin-bottom: 0.5rem;
 }
@@ -83,12 +83,12 @@
 
 .premium-preview li::before {
   content: '✦';
-  color: #c59b27;
+  color: #d6560e;
 }
 
 .premium-unlock-btn {
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646 0%, #d6560e 100%);
+  color: #030103;
   border: none;
   padding: 0.9rem 2.2rem;
   border-radius: 9999px;
@@ -96,12 +96,12 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 20px rgba(197, 155, 39, 0.4);
+  box-shadow: 0 4px 20px rgba(214, 86, 14, 0.4);
 }
 
 .premium-unlock-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(197, 155, 39, 0.6);
+  box-shadow: 0 8px 28px rgba(214, 86, 14, 0.6);
 }
 
 .premium-blur {

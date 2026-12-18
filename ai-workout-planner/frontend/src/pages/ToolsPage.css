@@ -18,7 +18,7 @@
   letter-spacing: -0.03em;
   color: #f8fafc;
   margin-bottom: 0.75rem;
-  background: linear-gradient(135deg, #ffffff 40%, #d4af37 100%);
+  background: linear-gradient(135deg, #ffffff 40%, #ff9646 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -66,16 +66,16 @@
 .quick-btn:hover {
   background: rgba(226, 232, 240, 0.12);
   border-color: rgba(255, 255, 255, 0.14);
-  color: #d4af37;
+  color: #ff9646;
   transform: translateY(-2px);
 }
 
 .quick-btn.active {
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646 0%, #d6560e 100%);
+  color: #030103;
   border-color: transparent;
   font-weight: 700;
-  box-shadow: 0 6px 20px rgba(197, 155, 39, 0.4);
+  box-shadow: 0 6px 20px rgba(214, 86, 14, 0.4);
   transform: translateY(-2px);
 }
 
@@ -93,7 +93,7 @@
 
 .quick-btn.active .premium-tag {
   background: #cbd5e1;
-  color: #09090b;
+  color: #030103;
   border-color: rgba(7, 9, 14, 0.3);
 }
 
@@ -168,7 +168,7 @@
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: #d4af37;
+  border-color: #ff9646;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06), inset 0 2px 4px rgba(0, 0, 0, 0.55);
 }
 
@@ -180,8 +180,8 @@
 .calculate-btn {
   padding: 1rem 2rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646 0%, #d6560e 100%);
+  color: #030103;
   border: none;
   font-family: var(--font-heading);
   font-size: 1.05rem;
@@ -195,7 +195,7 @@
 
 .calculate-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(197, 155, 39, 0.5), 0 0 25px rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 28px rgba(214, 86, 14, 0.5), 0 0 25px rgba(255, 255, 255, 0.06);
 }
 
 /* Results Cards */
@@ -220,7 +220,7 @@
   font-family: var(--font-heading);
   font-size: 3.5rem;
   font-weight: 900;
-  background: linear-gradient(135deg, #d4af37, #c59b27);
+  background: linear-gradient(135deg, #ff9646, #d6560e);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.1;
@@ -233,7 +233,7 @@
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.04);
-  color: #c59b27;
+  color: #d6560e;
   font-weight: 700;
   font-size: 0.95rem;
 }
@@ -249,7 +249,7 @@
 .result-item:last-child {
   border-bottom: none;
   font-weight: 700;
-  color: #d4af37;
+  color: #ff9646;
 }
 
 /* Workout Timer */
@@ -269,8 +269,8 @@
 }
 
 .start-btn {
-  background: linear-gradient(135deg, #d4af37, #c59b27);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646, #d6560e);
+  color: #030103;
   box-shadow: 0 4px 18px rgba(255, 255, 255, 0.04);
 }
 
@@ -306,14 +306,14 @@
   font-size: 4.8rem;
   font-weight: 900;
   letter-spacing: 0.05em;
-  color: #d4af37;
-  text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+  color: #ff9646;
+  text-shadow: 0 0 30px rgba(255, 150, 70, 0.5);
 }
 
 .timer-status {
   font-size: 0.9rem;
   font-weight: 700;
-  color: #c59b27;
+  color: #d6560e;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -336,10 +336,10 @@
 
 .wg-bar {
   height: 100%;
-  background: linear-gradient(90deg, #d4af37, #c59b27);
+  background: linear-gradient(90deg, #ff9646, #d6560e);
   border-radius: 9999px;
   transition: width 0.4s ease;
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+  box-shadow: 0 0 15px rgba(255, 150, 70, 0.6);
 }
 
 .wg-title {
@@ -379,8 +379,8 @@
 
 .wg-option.selected {
   background: rgba(255, 255, 255, 0.06);
-  border-color: #d4af37;
-  color: #d4af37;
+  border-color: #ff9646;
+  color: #ff9646;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.06);
 }
 
@@ -408,8 +408,8 @@
 }
 
 .wg-toggle-btn.active {
-  background: #d4af37;
-  color: #09090b;
+  background: #ff9646;
+  color: #030103;
   font-weight: 700;
 }
 
@@ -433,8 +433,8 @@
 .wg-primary {
   padding: 1rem 2.2rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646 0%, #d6560e 100%);
+  color: #030103;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 800;
@@ -447,7 +447,7 @@
 
 .wg-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(197, 155, 39, 0.5);
+  box-shadow: 0 10px 28px rgba(214, 86, 14, 0.5);
 }
 
 .wg-secondary {
@@ -479,7 +479,7 @@
 .wg-card h4 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #d4af37;
+  color: #ff9646;
   margin-bottom: 1rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   padding-bottom: 0.5rem;
@@ -546,8 +546,8 @@
 
 .mp-option.selected {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.04));
-  border-color: #d4af37;
-  color: #d4af37;
+  border-color: #ff9646;
+  color: #ff9646;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.06);
 }
 
@@ -574,8 +574,8 @@
 }
 
 .mp-unit-btn.active {
-  background: #d4af37;
-  color: #09090b;
+  background: #ff9646;
+  color: #030103;
   font-weight: 700;
 }
 
@@ -589,8 +589,8 @@
 .mp-generate-btn {
   padding: 1rem 2.2rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646 0%, #d6560e 100%);
+  color: #030103;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 800;
@@ -604,7 +604,7 @@
 
 .mp-generate-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(197, 155, 39, 0.5);
+  box-shadow: 0 10px 28px rgba(214, 86, 14, 0.5);
 }
 
 /* Meal Plan Results Table */
@@ -628,7 +628,7 @@
 
 .mp-table th {
   background: rgba(255, 255, 255, 0.04);
-  color: #d4af37;
+  color: #ff9646;
   font-weight: 700;
 }
 

@@ -93,14 +93,14 @@
 }
 
 .highlight-pill:hover {
-  background: rgba(16, 185, 129, 0.08);
-  border-color: rgba(16, 185, 129, 0.32);
-  color: #34d399;
+  background: rgba(250, 213, 62, 0.08);
+  border-color: rgba(250, 213, 62, 0.32);
+  color: #ff9646;
   transform: translateX(4px);
 }
 
 .pill-check {
-  color: #10b981;
+  color: #FAD53E;
   font-weight: 800;
 }
 
@@ -117,7 +117,7 @@
   max-width: 440px;
   border-radius: 24px;
   overflow: hidden;
-  background: #111114;
+  background: #120804;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
   transition: transform 0.35s ease;
@@ -146,7 +146,7 @@
   background: #cbd5e1;
   backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #d4af37;
+  color: #ff9646;
   font-size: 0.75rem;
   font-family: var(--font-display);
   font-weight: 800;

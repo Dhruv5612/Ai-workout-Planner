@@ -61,8 +61,8 @@
 }
 
 .stat-glass-card.active-highlight {
-  border-color: rgba(212, 175, 55, 0.25);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border-color: rgba(255, 150, 70, 0.25);
+  background: linear-gradient(135deg, rgba(255, 150, 70, 0.08) 0%, rgba(255, 255, 255, 0.06) 100%);
 }
 
 .stat-badge-top {

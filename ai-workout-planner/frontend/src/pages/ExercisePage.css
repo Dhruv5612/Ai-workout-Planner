@@ -100,7 +100,7 @@
 }
 
 .search-input:focus {
-  border-color: #d4af37;
+  border-color: #ff9646;
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06), 0 8px 25px rgba(255, 255, 255, 0.06);
 }
 
@@ -130,16 +130,16 @@
 .category-btn:hover {
   background: rgba(226, 232, 240, 0.12);
   border-color: rgba(255, 255, 255, 0.14);
-  color: #d4af37;
+  color: #ff9646;
   transform: translateY(-2px);
 }
 
 .category-btn.active {
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
+  background: linear-gradient(135deg, #ff9646 0%, #d6560e 100%);
+  color: #030103;
   border-color: transparent;
   font-weight: 800;
-  box-shadow: 0 4px 18px rgba(197, 155, 39, 0.4);
+  box-shadow: 0 4px 18px rgba(214, 86, 14, 0.4);
   transform: translateY(-2px);
 }
 
@@ -244,8 +244,8 @@
 
 .diff-beginner {
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(197, 155, 39, 0.4);
-  color: #c59b27;
+  border: 1px solid rgba(214, 86, 14, 0.4);
+  color: #d6560e;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.04);
 }
 
@@ -297,7 +297,7 @@
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #d4af37;
+  color: #ff9646;
 }
 
 .exercise-instructions {

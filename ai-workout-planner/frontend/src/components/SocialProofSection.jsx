@@ -22,7 +22,7 @@ const SocialProofSection = () => {
 
         <StaggerGrid className="spatial-stats-grid" staggerDelay={0.12}>
           <StaggerItem>
-            <Tilt3DCard maxTilt={10} glareColor="rgba(212, 175, 55, 0.2)">
+            <Tilt3DCard maxTilt={10} glareColor="rgba(255, 150, 70, 0.2)">
               <div className="stat-glass-card glass-panel">
                 <div className="stat-icon-wrap depth-layer-2">⚡</div>
                 <div className="stat-number holo-aurora depth-layer-1">80M+</div>
@@ -33,7 +33,7 @@ const SocialProofSection = () => {
           </StaggerItem>
 
           <StaggerItem>
-            <Tilt3DCard maxTilt={10} glareColor="rgba(212, 175, 55, 0.22)">
+            <Tilt3DCard maxTilt={10} glareColor="rgba(250, 213, 62, 0.22)">
               <div className="stat-glass-card glass-panel active-highlight">
                 <div className="stat-badge-top depth-layer-2">🔥 VIRAL ON TIKTOK</div>
                 <div className="stat-icon-wrap depth-layer-2">🚀</div>
@@ -45,7 +45,7 @@ const SocialProofSection = () => {
           </StaggerItem>
 
           <StaggerItem>
-            <Tilt3DCard maxTilt={10} glareColor="rgba(16, 185, 129, 0.22)">
+            <Tilt3DCard maxTilt={10} glareColor="rgba(255, 150, 70, 0.2)">
               <div className="stat-glass-card glass-panel">
                 <div className="stat-icon-wrap depth-layer-2">⭐</div>
                 <div className="stat-number holo-text depth-layer-1">4.9 / 5</div>

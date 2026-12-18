@@ -195,7 +195,7 @@
 .tag-pill {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #d4af37;
+  color: #ff9646;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 0.2rem 0.6rem;
@@ -220,7 +220,7 @@
   margin-left: auto;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #d4af37;
+  color: #ff9646;
   transition: transform 0.2s ease;
   cursor: pointer;
 }
