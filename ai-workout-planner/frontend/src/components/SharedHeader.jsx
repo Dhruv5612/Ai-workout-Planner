@@ -76,8 +76,8 @@ const SharedHeader = () => {
                       position: 'absolute',
                       inset: 0,
                       borderRadius: '9999px',
-                      background: 'rgba(0, 245, 255, 0.12)',
-                      border: '1px solid rgba(0, 245, 255, 0.35)',
+                      background: 'rgba(16, 185, 129, 0.12)',
+                      border: '1px solid rgba(16, 185, 129, 0.35)',
                       zIndex: -1,
                     }}
                     transition={{ type: 'spring', stiffness: 320, damping: 28 }}

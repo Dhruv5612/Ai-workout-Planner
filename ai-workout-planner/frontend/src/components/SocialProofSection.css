@@ -25,12 +25,12 @@
   font-size: 2.8rem;
   font-weight: 800;
   line-height: 1.15;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .proof-sub {
   font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   line-height: 1.6;
 }
 
@@ -45,24 +45,24 @@
   padding: 2.5rem 2rem;
   text-align: center;
   border-radius: 26px;
-  background: rgba(18, 24, 38, 0.55);
+  background: #334155;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.2);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
 .stat-glass-card:hover {
   transform: translateY(-8px) scale(1.02);
-  border-color: rgba(0, 245, 255, 0.35);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 245, 255, 0.18);
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.09), 0 0 40px rgba(16, 185, 129, 0.18);
 }
 
 .stat-glass-card.active-highlight {
-  border-color: rgba(0, 245, 255, 0.25);
-  background: linear-gradient(135deg, rgba(0, 245, 255, 0.08) 0%, rgba(157, 78, 221, 0.06) 100%);
+  border-color: rgba(16, 185, 129, 0.25);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(79, 70, 229, 0.06) 100%);
 }
 
 .stat-badge-top {
@@ -75,9 +75,9 @@
   letter-spacing: 0.06em;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
-  background: rgba(255, 42, 133, 0.15);
-  border: 1px solid rgba(255, 42, 133, 0.35);
-  color: #ff5da3;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  color: #0284c7;
 }
 
 .stat-icon-wrap {
@@ -98,13 +98,13 @@
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   margin-bottom: 0.5rem;
 }
 
 .stat-detail {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: #475569;
   line-height: 1.5;
   margin: 0;
 }

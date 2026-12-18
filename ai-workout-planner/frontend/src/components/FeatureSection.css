@@ -18,13 +18,13 @@
   grid-template-columns: 1.1fr 1fr;
   gap: 4rem;
   align-items: center;
-  background: rgba(16, 22, 38, 0.55);
+  background: #334155;
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-top: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 
-    0 25px 60px rgba(0, 0, 0, 0.45), 
+    0 25px 60px rgba(15, 23, 42, 0.09), 
     inset 0 1px 1px rgba(255, 255, 255, 0.2);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -42,10 +42,10 @@
 }
 
 .spatial-feature-card:hover {
-  border-color: rgba(0, 245, 255, 0.3);
+  border-color: rgba(16, 185, 129, 0.3);
   box-shadow: 
-    0 30px 70px rgba(0, 0, 0, 0.55), 
-    0 0 45px rgba(0, 245, 255, 0.12),
+    0 30px 70px rgba(15, 23, 42, 0.09), 
+    0 0 45px rgba(16, 185, 129, 0.12),
     inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 
@@ -60,14 +60,14 @@
   font-size: 2.6rem;
   font-weight: 800;
   line-height: 1.15;
-  color: #ffffff;
+  color: #0f172a;
   letter-spacing: -0.025em;
 }
 
 .feature-desc {
   font-size: 1.1rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.75);
+  color: #475569;
 }
 
 .feature-highlights {
@@ -84,8 +84,8 @@
   gap: 0.75rem;
   padding: 0.6rem 1rem;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.04);
   font-size: 0.92rem;
   font-weight: 600;
   color: #f1f5f9;
@@ -93,14 +93,14 @@
 }
 
 .highlight-pill:hover {
-  background: rgba(0, 245, 255, 0.06);
-  border-color: rgba(0, 245, 255, 0.25);
-  color: #00f5ff;
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: #10b981;
   transform: translateX(4px);
 }
 
 .pill-check {
-  color: #00f5a0;
+  color: #059669;
   font-weight: 800;
 }
 
@@ -117,9 +117,9 @@
   max-width: 440px;
   border-radius: 24px;
   overflow: hidden;
-  background: rgba(10, 14, 24, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  background: #334155;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.09);
   transition: transform 0.35s ease;
 }
 
@@ -143,14 +143,14 @@
   gap: 0.4rem;
   padding: 0.4rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(10, 14, 24, 0.8);
+  background: #334155;
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 245, 255, 0.35);
-  color: #00f5ff;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
   font-size: 0.75rem;
   font-family: var(--font-display);
   font-weight: 800;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.09);
 }
 
 .chip-sparkle {

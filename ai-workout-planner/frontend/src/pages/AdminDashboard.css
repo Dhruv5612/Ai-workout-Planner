@@ -2,7 +2,7 @@
 .admin-dashboard {
   min-height: 100vh;
   background: transparent;
-  color: #fff;
+  color: #0f172a;
   padding: 4rem 5vw;
   position: relative;
   z-index: 1;
@@ -14,17 +14,17 @@
   align-items: center;
   margin-bottom: 2.5rem;
   padding: 1.5rem 2rem;
-  background: rgba(18, 24, 38, 0.7);
+  background: #334155;
   backdrop-filter: blur(28px) saturate(200%);
   -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-top: 1px solid rgba(16, 185, 129, 0.4);
   border-radius: 28px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09);
 }
 
 .admin-header h1 {
-  background: linear-gradient(135deg, #00f5ff, #00f5a0);
+  background: linear-gradient(135deg, #10b981, #059669);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-size: 2.2rem;
@@ -33,9 +33,9 @@
 }
 
 .logout-btn {
-  background: rgba(255, 42, 133, 0.15);
-  border: 1px solid rgba(255, 42, 133, 0.35);
-  color: #ff5da3;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  color: #0284c7;
   padding: 0.75rem 1.6rem;
   border-radius: 9999px;
   cursor: pointer;
@@ -45,10 +45,10 @@
 }
 
 .logout-btn:hover {
-  background: rgba(255, 42, 133, 0.25);
-  border-color: #ff2a85;
+  background: rgba(14, 165, 233, 0.25);
+  border-color: #0ea5e9;
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(255, 42, 133, 0.4);
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.4);
   transform: translateY(-2px);
 }
 
@@ -60,26 +60,26 @@
 }
 
 .stat-card {
-  background: rgba(18, 24, 38, 0.65);
+  background: #334155;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 2rem 1.5rem;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-top: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.2);
   text-align: center;
   transition: all 0.3s ease;
 }
 
 .stat-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(0, 245, 255, 0.35);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 25px rgba(0, 245, 255, 0.15);
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09), 0 0 25px rgba(16, 185, 129, 0.15);
 }
 
 .stat-card h3 {
-  color: rgba(255, 255, 255, 0.65);
+  color: #475569;
   font-size: 0.85rem;
   font-weight: 700;
   margin-bottom: 0.6rem;
@@ -91,22 +91,22 @@
   font-family: var(--font-heading);
   font-size: 2.8rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
   letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #00f5ff, #00f5a0);
+  background: linear-gradient(135deg, #10b981, #059669);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .users-section {
-  background: rgba(18, 24, 38, 0.65);
+  background: #334155;
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   border-top: 1px solid rgba(255, 255, 255, 0.25);
   padding: 2.5rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.09);
 }
 
 .users-section h2 {
@@ -128,13 +128,13 @@
 .users-table td {
   padding: 1.1rem 1.25rem;
   text-align: left;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.04);
 }
 
 .users-table th {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(15, 23, 42, 0.04);
   font-weight: 700;
-  color: #00f5ff;
+  color: #10b981;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -146,7 +146,7 @@
 }
 
 .users-table tr:hover td {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(15, 23, 42, 0.04);
 }
 
 .subscription-badge {
@@ -161,24 +161,24 @@
 }
 
 .subscription-badge.premium {
-  background: rgba(0, 245, 160, 0.15);
-  border: 1px solid rgba(0, 245, 160, 0.35);
-  color: #00f5a0;
-  box-shadow: 0 0 12px rgba(0, 245, 160, 0.2);
+  background: rgba(5, 150, 105, 0.15);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  color: #059669;
+  box-shadow: 0 0 12px rgba(5, 150, 105, 0.2);
 }
 
 .subscription-badge.free {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: rgba(255, 255, 255, 0.7);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #475569;
 }
 
 .action-btn {
   padding: 0.45rem 1.1rem;
   border-radius: var(--radius-pill);
-  background: rgba(0, 245, 255, 0.1);
-  border: 1px solid rgba(0, 245, 255, 0.3);
-  color: #00f5ff;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
@@ -186,9 +186,9 @@
 }
 
 .action-btn:hover {
-  background: #00f5ff;
-  color: #07090e;
-  box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+  background: #10b981;
+  color: #f8fafc;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
 }
 
 /* User Management Modal */
@@ -209,16 +209,16 @@
 }
 
 .modal {
-  background: rgba(18, 24, 38, 0.94);
+  background: #334155;
   backdrop-filter: blur(32px);
   -webkit-backdrop-filter: blur(32px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-top: 1px solid rgba(0, 245, 255, 0.4);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-top: 1px solid rgba(16, 185, 129, 0.4);
   border-radius: 28px;
   max-width: 520px;
   width: 100%;
   padding: 2.5rem;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.09);
 }
 
 .modal-header {
@@ -231,11 +231,11 @@
 .modal-header h3 {
   font-size: 1.6rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .modal-content .user-info {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(15, 23, 42, 0.04);
   border-radius: 18px;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
@@ -248,7 +248,7 @@
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  color: rgba(255, 255, 255, 0.8);
+  color: #334155;
 }
 
 .action-buttons {
@@ -268,25 +268,25 @@
 }
 
 .upgrade-btn {
-  background: linear-gradient(135deg, #00f5ff, #00f5a0);
-  color: #07090e;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #f8fafc;
 }
 
 .downgrade-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.1);
   color: #ffffff;
 }
 
 .delete-btn {
-  background: rgba(255, 42, 133, 0.15);
-  border: 1px solid rgba(255, 42, 133, 0.4);
-  color: #ff5da3;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: #0284c7;
 }
 
 .loading {
   text-align: center;
   padding: 5rem;
   font-size: 1.5rem;
-  color: #00f5ff;
+  color: #10b981;
 }

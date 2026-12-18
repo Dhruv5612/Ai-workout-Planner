@@ -17,7 +17,7 @@ function Planner() {
             <h1 style={{ fontSize: '3rem', fontWeight: '800', letterSpacing: '-0.03em' }}>
               Workout & Meal <span className="holo-aurora">Planner</span>
             </h1>
-            <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1.1rem' }}>
+            <p style={{ color: '#475569', fontSize: '1.1rem' }}>
               Log customized training splits and track daily caloric intakes.
             </p>
           </div>

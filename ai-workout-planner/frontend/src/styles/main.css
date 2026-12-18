@@ -1,33 +1,33 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  /* Color Palette - Gen-Z Cyber Spatial */
-  --bg-dark: #07090e;
-  --bg-deep: #0a0e17;
-  --bg-surface: rgba(16, 22, 34, 0.65);
+  /* Color Palette - Clean Daylight Minimal (Off-White + Emerald + Indigo) */
+  --bg-dark: #f8fafc;
+  --bg-deep: #f1f5f9;
+  --bg-surface: rgba(255, 255, 255, 0.85);
 
-  --neon-cyan: #00f5ff;
-  --neon-mint: #00f5a0;
-  --neon-purple: #9d4edd;
-  --neon-pink: #ff2a85;
-  --neon-amber: #ffaa00;
+  --neon-cyan: #10b981;
+  --neon-mint: #059669;
+  --neon-purple: #4f46e5;
+  --neon-pink: #0ea5e9;
+  --neon-amber: #f59e0b;
 
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #00f5ff 0%, #00f5a0 100%);
-  --gradient-accent: linear-gradient(135deg, #ff2a85 0%, #9d4edd 100%);
-  --gradient-aurora: linear-gradient(135deg, #00f5ff 0%, #9d4edd 50%, #ff2a85 100%);
-  --gradient-dark-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
-  --gradient-card-border: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(0, 245, 255, 0.25) 100%);
+  --gradient-primary: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  --gradient-accent: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+  --gradient-aurora: linear-gradient(135deg, #059669 0%, #4f46e5 55%, #0ea5e9 100%);
+  --gradient-dark-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.78) 100%);
+  --gradient-card-border: linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(15, 23, 42, 0.06) 50%, rgba(79, 70, 229, 0.22) 100%);
 
-  /* Glassmorphism Specs */
-  --glass-bg: rgba(18, 24, 38, 0.58);
-  --glass-bg-hover: rgba(28, 36, 56, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-border-hover: rgba(0, 245, 255, 0.4);
-  --glass-blur: blur(20px) saturate(190%);
-  --glass-specular: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 245, 200, 0.06);
-  --glass-shadow-hover: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 50px rgba(0, 245, 255, 0.18);
+  /* Glassmorphism Specs - Apple Daylight Frosted Glass */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-bg-hover: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(15, 23, 42, 0.09);
+  --glass-border-hover: rgba(16, 185, 129, 0.45);
+  --glass-blur: blur(22px) saturate(180%);
+  --glass-specular: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 20px 45px rgba(15, 23, 42, 0.07), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --glass-shadow-hover: 0 26px 55px rgba(15, 23, 42, 0.11), 0 8px 24px rgba(16, 185, 129, 0.12);
 
   /* Typography */
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -55,13 +55,13 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--bg-dark);
-  color: #f1f5f9;
+  color: #1e293b;
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
@@ -70,7 +70,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Global Ambient Spatial Mesh Background */
+/* Global Ambient Daylight Mesh Background */
 body::before {
   content: '';
   position: fixed;
@@ -79,17 +79,17 @@ body::before {
   width: 100vw;
   height: 100vh;
   background:
-    radial-gradient(circle at 15% 15%, rgba(0, 245, 255, 0.13) 0%, transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(157, 78, 221, 0.15) 0%, transparent 45%),
-    radial-gradient(circle at 50% 65%, rgba(0, 245, 160, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 20% 85%, rgba(255, 42, 133, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 80% 85%, rgba(0, 245, 255, 0.09) 0%, transparent 40%);
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 50% 65%, rgba(14, 165, 233, 0.07) 0%, transparent 50%),
+    radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(99, 102, 241, 0.08) 0%, transparent 40%);
   pointer-events: none;
   z-index: 0;
   animation: ambientFloat 25s ease-in-out infinite alternate;
 }
 
-/* Subtle noise texture overlay for high-end spatial finish */
+/* Subtle dot grid texture */
 body::after {
   content: '';
   position: fixed;
@@ -97,11 +97,11 @@ body::after {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: radial-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
 @keyframes ambientFloat {
@@ -128,7 +128,7 @@ h6 {
   font-family: var(--font-heading);
   letter-spacing: -0.025em;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 /* Spatial Glass Panel Base Classes */
@@ -154,37 +154,37 @@ h6 {
   gap: 0.5rem;
   padding: 0.4rem 1rem;
   border-radius: var(--radius-pill);
-  background: rgba(0, 245, 255, 0.08);
-  border: 1px solid rgba(0, 245, 255, 0.28);
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.28);
   backdrop-filter: blur(12px);
-  color: var(--neon-cyan);
+  color: #047857;
   font-size: 0.82rem;
   font-weight: 700;
   font-family: var(--font-display);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 0 20px rgba(0, 245, 255, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
   transition: var(--transition-spring);
 }
 
 .genz-pill:hover {
   transform: translateY(-2px) scale(1.02);
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 25px rgba(0, 245, 255, 0.35);
+  border-color: #10b981;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.2);
 }
 
 .genz-pill.pink {
-  background: rgba(255, 42, 133, 0.1);
-  border-color: rgba(255, 42, 133, 0.3);
-  color: #ff5da3;
-  box-shadow: 0 0 20px rgba(255, 42, 133, 0.18);
+  background: rgba(14, 165, 233, 0.1);
+  border-color: rgba(14, 165, 233, 0.3);
+  color: #0369a1;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.12);
 }
 
 .genz-pill.purple {
-  background: rgba(157, 78, 221, 0.12);
-  border-color: rgba(157, 78, 221, 0.35);
-  color: #c77dff;
-  box-shadow: 0 0 20px rgba(157, 78, 221, 0.2);
+  background: rgba(79, 70, 229, 0.1);
+  border-color: rgba(79, 70, 229, 0.28);
+  color: #4338ca;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.12);
 }
 
 /* Holographic / Gradient Texts */
@@ -221,14 +221,14 @@ h6 {
   padding: 0.85rem 1.8rem;
   border-radius: var(--radius-pill);
   background: var(--gradient-primary);
-  color: #07090e;
+  color: #ffffff;
   font-family: var(--font-heading);
   font-size: 0.98rem;
   font-weight: 700;
   text-decoration: none;
   border: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(0, 245, 160, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.35);
   transition: var(--transition-spring);
   position: relative;
   overflow: hidden;
@@ -251,7 +251,7 @@ h6 {
 
 .spatial-btn-primary:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 14px 32px rgba(0, 245, 160, 0.5), 0 0 30px rgba(0, 245, 255, 0.4);
+  box-shadow: 0 16px 32px rgba(16, 185, 129, 0.38), 0 4px 14px rgba(79, 70, 229, 0.2);
 }
 
 .spatial-btn-primary:hover::after {
@@ -269,26 +269,26 @@ h6 {
   gap: 0.6rem;
   padding: 0.85rem 1.8rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 23, 42, 0.12);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  color: #ffffff;
+  color: #0f172a;
   font-family: var(--font-heading);
   font-size: 0.98rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 8px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
   transition: var(--transition-spring);
 }
 
 .spatial-btn-glass:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(0, 245, 255, 0.5);
-  color: #00f5ff;
+  background: #ffffff;
+  border-color: rgba(79, 70, 229, 0.45);
+  color: #4f46e5;
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 10px 28px rgba(0, 245, 255, 0.2);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.14);
 }
 
 /* Custom Spatial Scrollbar */
@@ -298,13 +298,13 @@ h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(7, 9, 14, 0.9);
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(100, 116, 139, 0.35);
   border-radius: var(--radius-pill);
-  border: 2px solid rgba(7, 9, 14, 0.9);
+  border: 2px solid #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -319,8 +319,8 @@ select {
 }
 
 ::selection {
-  background: rgba(0, 245, 255, 0.35);
-  color: #ffffff;
+  background: rgba(16, 185, 129, 0.22);
+  color: #0f172a;
 }
 
 /* Spatial Subpage Layouts */
