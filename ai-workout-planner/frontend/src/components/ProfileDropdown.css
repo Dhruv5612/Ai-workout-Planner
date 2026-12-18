@@ -6,8 +6,8 @@
 .profile-button {
   padding: 0.55rem 1.25rem;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.04);
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.12);
   backdrop-filter: blur(16px);
   color: #ffffff;
   font-weight: 600;
@@ -21,9 +21,9 @@
 }
 
 .profile-button:hover {
-  background: rgba(15, 23, 42, 0.1);
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+  background: rgba(226, 232, 240, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
   transform: translateY(-1px);
 }
 
@@ -40,13 +40,13 @@
   background: rgba(14, 18, 28, 0.88);
   backdrop-filter: blur(28px) saturate(200%);
   -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(226, 232, 240, 0.12);
   border-top: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 18px;
   box-shadow: 
-    0 20px 50px rgba(15, 23, 42, 0.09),
-    0 0 25px rgba(16, 185, 129, 0.1),
-    inset 0 1px 0 rgba(15, 23, 42, 0.1);
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    0 0 25px rgba(239, 68, 68, 0.1),
+    inset 0 1px 0 rgba(226, 232, 240, 0.12);
   min-width: 240px;
   z-index: 2000;
   padding: 0.5rem;
@@ -71,7 +71,7 @@
   padding: 0.75rem 1rem;
   border: none;
   background: none;
-  color: #f1f5f9;
+  color: #18181d;
   text-align: left;
   cursor: pointer;
   font-size: 0.9rem;
@@ -82,7 +82,7 @@
 }
 
 .dropdown-item:hover {
-  background: rgba(15, 23, 42, 0.04);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--neon-cyan);
 }
 
@@ -94,7 +94,7 @@
 
 .user-name {
   font-weight: 700;
-  color: #0f172a;
+  color: #f8fafc;
   font-size: 0.95rem;
 }
 
@@ -105,22 +105,22 @@
 
 .dropdown-divider {
   height: 1px;
-  background: rgba(15, 23, 42, 0.04);
+  background: rgba(255, 255, 255, 0.04);
   margin: 0.4rem 0.5rem;
 }
 
 .premium-button {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
   color: var(--neon-cyan);
   font-weight: 700;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.25);
   margin-bottom: 0.3rem;
 }
 
 .premium-button:hover {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.3) 0%, rgba(139, 92, 246, 0.3) 100%);
   color: #ffffff;
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
 }
 
 .logout-button {

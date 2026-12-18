@@ -42,10 +42,10 @@ const Scene3DBackground = () => {
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#10b981'), // Emerald
-      new THREE.Color('#4f46e5'), // Indigo
-      new THREE.Color('#0ea5e9'), // Sky
-      new THREE.Color('#6366f1'), // Soft Indigo
+      new THREE.Color('#ef4444'), // Racing Crimson
+      new THREE.Color('#f97316'), // Ember Accent
+      new THREE.Color('#e2e8f0'), // Platinum Silver
+      new THREE.Color('#dc2626'), // Deep Crimson
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -65,30 +65,31 @@ const Scene3DBackground = () => {
     particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.28,
+      size: 0.25,
       vertexColors: true,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.75,
+      blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
 
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
-    // 2. 3D Perspective Daylight Grid
-    const gridHelper = new THREE.GridHelper(120, 44, 0x94a3b8, 0xe2e8f0);
+    // 2. 3D Perspective Titanium Grid
+    const gridHelper = new THREE.GridHelper(120, 44, 0xef4444, 0x27272a);
     gridHelper.position.y = -15;
     gridHelper.material.transparent = true;
-    gridHelper.material.opacity = 0.45;
+    gridHelper.material.opacity = 0.22;
     scene.add(gridHelper);
 
     // 3. Subtle Floating Wireframe Polyhedra in Depth
     const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
     const icoMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      color: 0xef4444,
       wireframe: true,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.14,
     });
     const floatingIco = new THREE.Mesh(icoGeo, icoMat);
     floatingIco.position.set(-22, 8, -14);
@@ -96,10 +97,10 @@ const Scene3DBackground = () => {
 
     const torusGeo = new THREE.TorusGeometry(3.6, 0.7, 12, 36);
     const torusMat = new THREE.MeshBasicMaterial({
-      color: 0x4f46e5,
+      color: 0xe2e8f0,
       wireframe: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.1,
     });
     const floatingTorus = new THREE.Mesh(torusGeo, torusMat);
     floatingTorus.position.set(22, -4, -18);

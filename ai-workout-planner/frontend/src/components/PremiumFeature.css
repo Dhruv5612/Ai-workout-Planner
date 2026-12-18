@@ -3,8 +3,8 @@
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  background: #334155;
-  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #cbd5e1;
+  border: 1px solid rgba(226, 232, 240, 0.12);
 }
 
 .premium-overlay-content {
@@ -23,34 +23,34 @@
   z-index: 10;
   padding: 2.5rem;
   text-align: center;
-  color: #0f172a;
+  color: #f8fafc;
 }
 
 .premium-lock-icon {
   font-size: 3.2rem;
   margin-bottom: 1rem;
-  filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.5));
+  filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.5));
 }
 
 .premium-overlay-content h3 {
   font-size: 1.8rem;
   font-weight: 800;
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .premium-overlay-content p {
-  color: #475569;
+  color: #94a3b8;
   margin-bottom: 1.5rem;
   max-width: 360px;
   line-height: 1.5;
 }
 
 .premium-preview {
-  background: rgba(16, 185, 129, 0.05);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.25);
   border-radius: 18px;
   padding: 1.25rem;
   margin-bottom: 1.75rem;
@@ -59,7 +59,7 @@
 }
 
 .premium-preview h4 {
-  color: #10b981;
+  color: #ef4444;
   font-size: 0.95rem;
   margin-bottom: 0.5rem;
 }
@@ -75,7 +75,7 @@
 
 .premium-preview li {
   font-size: 0.88rem;
-  color: #334155;
+  color: #cbd5e1;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -83,12 +83,12 @@
 
 .premium-preview li::before {
   content: '✦';
-  color: #059669;
+  color: #dc2626;
 }
 
 .premium-unlock-btn {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #f8fafc;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #111115;
   border: none;
   padding: 0.9rem 2.2rem;
   border-radius: 9999px;
@@ -96,12 +96,12 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 20px rgba(5, 150, 105, 0.4);
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4);
 }
 
 .premium-unlock-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(5, 150, 105, 0.6);
+  box-shadow: 0 8px 28px rgba(220, 38, 38, 0.6);
 }
 
 .premium-blur {
