@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import Scene3DBackground from './components/three/Scene3DBackground';
+import SynthoraBackdrop from './components/SynthoraBackdrop';
 import { PageTransition3D } from './components/motion/MotionPrimitives';
 import Home from './pages/Home';
 import Planner from './pages/Planner';
@@ -24,6 +25,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       <div className="spatial-app-shell">
         <Scene3DBackground />
+        {location.pathname !== '/' && <SynthoraBackdrop />}
         <div className="spatial-app-content">
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>

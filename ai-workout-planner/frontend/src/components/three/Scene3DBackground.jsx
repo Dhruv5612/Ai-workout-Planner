@@ -42,10 +42,10 @@ const Scene3DBackground = () => {
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#d4af37'), // Champagne Gold (15%)
-      new THREE.Color('#10b981'), // Emerald Jade (15%)
-      new THREE.Color('#fafaf9'), // Warm Ivory
-      new THREE.Color('#71717a'), // Matte Onyx Zinc
+      new THREE.Color('#ff9646'), // Synthora Warm Ember
+      new THREE.Color('#FAD53E'), // Sun Gold
+      new THREE.Color('#ffffff'), // Crisp White
+      new THREE.Color('#d6560e'), // Deep Amber
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -86,10 +86,10 @@ const Scene3DBackground = () => {
     // 3. Subtle Floating Wireframe Polyhedra in Depth
     const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
     const icoMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      color: 0xff9646,
       wireframe: true,
       transparent: true,
-      opacity: 0.15,
+      opacity: 0.14,
     });
     const floatingIco = new THREE.Mesh(icoGeo, icoMat);
     floatingIco.position.set(-22, 8, -14);
@@ -97,10 +97,10 @@ const Scene3DBackground = () => {
 
     const torusGeo = new THREE.TorusGeometry(3.6, 0.7, 12, 36);
     const torusMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
+      color: 0xFAD53E,
       wireframe: true,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.1,
     });
     const floatingTorus = new THREE.Mesh(torusGeo, torusMat);
     floatingTorus.position.set(22, -4, -18);

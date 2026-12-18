@@ -1,232 +1,58 @@
-/* Spatial Glassmorphism Shared Header */
-.spatial-shared-header {
+.synthora-shared-header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 1.25rem 2rem;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+  padding: clamp(14px, 2.2vh, 24px) clamp(20px, 5vw, 56px);
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
 }
 
-.spatial-shared-header.header-scrolled {
-  padding: 0.75rem 2rem;
+.synthora-shared-header.is-scrolled {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: rgba(255, 160, 80, 0.14);
 }
 
-.spatial-shared-dock {
-  pointer-events: auto;
-  width: 100%;
-  max-width: 1240px;
+.synthora-shared-topbar {
+  max-width: 1320px;
+  margin: 0 auto;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1.6rem;
-  border-radius: 9999px;
-  background: #cbd5e1;
-  backdrop-filter: blur(24px) saturate(200%);
-  -webkit-backdrop-filter: blur(24px) saturate(200%);
-  border: 1px solid rgba(226, 232, 240, 0.12);
-  box-shadow: 
-    0 20px 45px rgba(0, 0, 0, 0.55), 
-    0 0 30px rgba(255, 255, 255, 0.06),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  gap: 1.5rem;
 }
 
-.spatial-shared-header.header-scrolled .spatial-shared-dock {
-  background: #cbd5e1;
-  border-color: rgba(226, 232, 240, 0.12);
-  box-shadow: 
-    0 24px 50px rgba(0, 0, 0, 0.55), 
-    0 0 35px rgba(255, 255, 255, 0.06),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+.synthora-nav-active {
+  color: #FAD53E !important;
+  opacity: 1 !important;
 }
 
-.spatial-shared-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  font-family: var(--font-heading, 'Outfit', sans-serif);
-  font-weight: 800;
-  font-size: 1.45rem;
-  letter-spacing: -0.02em;
-  color: #f8fafc;
-  transition: transform 0.25s ease;
-}
-
-.spatial-shared-logo:hover {
-  transform: scale(1.03);
-}
-
-.spatial-shared-links {
+.synthora-shared-right {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
 }
 
-.spatial-shared-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.55rem 1.1rem;
-  border-radius: 9999px;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #94a3b8;
-  transition: all 0.25s ease;
+.synthora-shared-header.menu-open .synthora-menu-toggle span {
+  background: transparent;
 }
 
-.spatial-shared-item:hover {
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 1px rgba(226, 232, 240, 0.12);
-  transform: translateY(-1px);
+.synthora-shared-header.menu-open .synthora-menu-toggle span::before {
+  transform: rotate(45deg);
 }
 
-.spatial-shared-item.active {
-  color: #d4af37;
-  background: rgba(212, 175, 55, 0.09);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+.synthora-shared-header.menu-open .synthora-menu-toggle span::after {
+  transform: rotate(-45deg);
 }
 
-.spatial-shared-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-left: 0.5rem;
+.synthora-shared-header.menu-open .synthora-menu-panel {
+  display: block;
 }
 
-.spatial-plan-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 1.35rem;
-  border-radius: 9999px;
-  font-weight: 700;
-  font-size: 0.92rem;
-  text-decoration: none;
-  border: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-}
-
-.spatial-plan-btn.get-plan-glow {
-  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-  color: #09090b;
-  box-shadow: 0 4px 18px rgba(197, 155, 39, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-}
-
-.spatial-plan-btn.get-plan-glow:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(197, 155, 39, 0.5), 0 0 25px rgba(212, 175, 55, 0.35);
-  color: #09090b;
-}
-
-.spatial-plan-btn.premium-active-glow {
-  background: linear-gradient(135deg, #a855f7 0%, #d4af37 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
-}
-
-.spatial-plan-btn.premium-active-glow:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.5);
-  color: #f8fafc;
-}
-
-.spatial-shared-signin {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.58rem 1.25rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(226, 232, 240, 0.12);
-  color: #f8fafc;
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-decoration: none;
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 1px rgba(226, 232, 240, 0.12);
-  transition: all 0.25s ease;
-  white-space: nowrap;
-}
-
-.spatial-shared-signin:hover {
-  background: rgba(226, 232, 240, 0.12);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #d4af37;
-  transform: translateY(-1px);
-}
-
-/* Mobile Toggle */
-.spatial-shared-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(226, 232, 240, 0.12);
-  border-radius: 50%;
-  padding: 8px;
-  cursor: pointer;
-  align-items: center;
-}
-
-@media (max-width: 900px) {
-  .spatial-shared-header {
-    padding: 0.8rem 1rem;
-  }
-
-  .spatial-shared-toggle {
-    display: flex;
-  }
-
-  .spatial-shared-links {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 1rem;
-    right: 1rem;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 1.5rem;
-    background: #cbd5e1;
-    backdrop-filter: blur(28px) saturate(190%);
-    -webkit-backdrop-filter: blur(28px) saturate(190%);
-    border: 1px solid rgba(226, 232, 240, 0.12);
-    border-radius: 24px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+@media (max-width: 860px) {
+  .synthora-shared-right {
     display: none;
-    gap: 0.75rem;
-  }
-
-  .spatial-shared-links.mobile-open {
-    display: flex;
-  }
-
-  .spatial-shared-item {
-    padding: 0.85rem 1.25rem;
-    border-radius: 14px;
-    justify-content: space-between;
-  }
-
-  .spatial-shared-actions {
-    margin-left: 0;
-    margin-top: 0.75rem;
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .spatial-plan-btn, .spatial-shared-signin {
-    width: 100%;
-    text-align: center;
   }
 }

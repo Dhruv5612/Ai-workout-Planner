@@ -5,10 +5,12 @@ import './SharedHeader.css';
 import { useAuth } from '../context/AuthContext';
 import ProfileDropdown from './ProfileDropdown';
 
+const easeOutExpo = [0.22, 1, 0.36, 1];
+
 const SharedHeader = () => {
   const location = useLocation();
   const currentPath = location.pathname;
-  const { user, isPremium } = useAuth();
+  const { user } = useAuth();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -20,103 +22,114 @@ const SharedHeader = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   const navigationItems = [
-    { path: '/articles', name: 'Articles' },
+    { path: '/planner', name: 'Planner' },
     { path: '/exercises', name: 'Exercises' },
-    { path: '/tools', name: 'AI Tools', hot: true }
+    { path: '/tools', name: 'AI Tools' },
+    { path: '/articles', name: 'Articles' },
+    { path: '/pricing', name: 'Pricing' },
   ];
 
   return (
-    <motion.header
-      initial={{ y: -32, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-      className={`spatial-shared-header ${scrolled ? 'header-scrolled' : ''}`}
-    >
-      <nav className="spatial-shared-dock">
-        <Link to="/" className="spatial-shared-logo">
-          <motion.span
-            className="logo-sparkle"
-            animate={{ rotate: [0, 180, 360] }}
-            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-          >
-            ✦
-          </motion.span>
-          <span className="logo-text">Planfit</span>
-          <span className="logo-genz-badge">AI 3D</span>
-        </Link>
+    <header className={`synthora-shared-header ${scrolled ? 'is-scrolled' : ''} ${mobileMenuOpen ? 'menu-open' : ''}`}>
+      <div className="synthora-shared-topbar">
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: easeOutExpo }}
+        >
+          <Link className="synthora-logo" to="/" aria-label="Planfit home">
+            <svg className="synthora-logo__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="#fff"
+                fillRule="evenodd"
+                d="M0 12a12 12 0 1 0 24 0a12 12 0 1 0-24 0ZM10.9 6.8Q12.4 11 16.6 12.5Q12.4 14 10.9 18.2Q9.4 14 5.2 12.5Q9.4 11 10.9 6.8ZM14.8 8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z"
+              />
+            </svg>
+            <span className="synthora-logo__word">Planfit</span>
+          </Link>
+        </motion.div>
+
+        <nav className="synthora-nav" aria-label="Primary">
+          <ul className="synthora-nav__links">
+            {navigationItems.map((item) => {
+              const isActive = currentPath === item.path;
+              return (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className={isActive ? 'synthora-nav-active' : ''}
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="synthora-shared-right">
+          {!user ? (
+            <Link className="synthora-login" to="/login">
+              <span>Log in</span>
+              <svg viewBox="0 0 17 18" fill="none" stroke="#fff" strokeWidth="1.3" aria-hidden="true">
+                <circle cx="8.5" cy="6.25" r="4.1" />
+                <path d="M1.2 17.3A7.3 4.3 0 0 1 15.8 17.3" strokeLinecap="round" />
+              </svg>
+            </Link>
+          ) : (
+            <div className="synthora-login">
+              <ProfileDropdown />
+            </div>
+          )}
+        </div>
 
         <button
-          className="spatial-shared-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle navigation"
+          className="synthora-menu-toggle"
+          type="button"
+          aria-expanded={mobileMenuOpen ? 'true' : 'false'}
+          aria-controls="synthora-shared-mobile-menu"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
         >
-          <span className={`burger-bar ${mobileMenuOpen ? 'open' : ''}`}></span>
-          <span className={`burger-bar ${mobileMenuOpen ? 'open' : ''}`}></span>
-          <span className={`burger-bar ${mobileMenuOpen ? 'open' : ''}`}></span>
+          <span></span>
+          <b className="sr-only">{mobileMenuOpen ? 'Close menu' : 'Menu'}</b>
         </button>
+      </div>
 
-        <div className={`spatial-shared-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-          {navigationItems.map(item => {
-            const isActive = currentPath === item.path;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`spatial-shared-item ${isActive ? 'active' : ''}`}
-                onClick={() => setMobileMenuOpen(false)}
-                style={{ position: 'relative' }}
-              >
-                <span>{item.name}</span>
-                {item.hot && <span className="nav-hot-dot"></span>}
-                {isActive && (
-                  <motion.div
-                    layoutId="shared-header-active-pill"
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      borderRadius: '9999px',
-                      background: 'rgba(212, 175, 55, 0.14)',
-                      border: '1px solid rgba(212, 175, 55, 0.4)',
-                      zIndex: -1,
-                    }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                  />
-                )}
+      <div className="synthora-menu-panel" id="synthora-shared-mobile-menu">
+        <ul>
+          {navigationItems.map((item) => (
+            <li key={item.path}>
+              <Link to={item.path} onClick={() => setMobileMenuOpen(false)}>
+                {item.name}
               </Link>
-            );
-          })}
-
-          <div className="spatial-shared-actions">
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link
-                to="/pricing"
-                className={`spatial-plan-btn ${isPremium() ? 'premium-active-glow' : 'get-plan-glow'}`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span>{isPremium() ? '✦ Pro Active' : '⚡ Get Pro Plan'}</span>
-              </Link>
-            </motion.div>
-
-            {!user ? (
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link
-                  to="/login"
-                  className="spatial-shared-signin"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  <span>Sign in</span>
-                </Link>
-              </motion.div>
-            ) : (
-              <div className="spatial-shared-profile">
-                <ProfileDropdown />
-              </div>
-            )}
-          </div>
-        </div>
-      </nav>
-    </motion.header>
+            </li>
+          ))}
+        </ul>
+        <hr />
+        {!user ? (
+          <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
+            Log in
+            <svg viewBox="0 0 17 18" fill="none" stroke="#fff" strokeWidth="1.3" width="18" height="19" aria-hidden="true">
+              <circle cx="8.5" cy="6.25" r="4.1" />
+              <path d="M1.2 17.3A7.3 4.3 0 0 1 15.8 17.3" strokeLinecap="round" />
+            </svg>
+          </Link>
+        ) : (
+          <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
+            Profile
+          </Link>
+        )}
+      </div>
+    </header>
   );
 };
 
