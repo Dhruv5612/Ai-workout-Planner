@@ -768,3 +768,89 @@ select {
 .spatial-btn-primary:hover::after {
   transform: translateX(100%);
 }
+
+
+/* =========================================================
+   SYNTHORA GLOBAL VIDEO & ENTRANCE ANIMATIONS FOR ALL PAGES
+   ========================================================= */
+.synthora-global-glow video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.synthora-global-glow video.is-on {
+  opacity: 1;
+}
+
+@keyframes synthoraBadgeReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 48% 0 48% round 100px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 100px);
+  }
+}
+
+@keyframes synthoraTitleReveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+
+@keyframes synthoraFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.synthora-page-animate .genz-pill {
+  animation: synthoraBadgeReveal 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.synthora-page-animate h1:not(.synthora-hero__title) {
+  animation: synthoraTitleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.synthora-page-animate h1:not(.synthora-hero__title) + p {
+  animation: synthoraFadeIn 0.57s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+}
+
+.synthora-page-animate .glass-panel,
+.synthora-page-animate .auth-card {
+  animation: synthoraFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .synthora-global-glow video {
+    display: none;
+  }
+  .synthora-page-animate .genz-pill,
+  .synthora-page-animate h1:not(.synthora-hero__title),
+  .synthora-page-animate h1:not(.synthora-hero__title) + p,
+  .synthora-page-animate .glass-panel,
+  .synthora-page-animate .auth-card {
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

@@ -59,7 +59,12 @@ const SharedHeader = () => {
         </motion.div>
 
         <nav className="synthora-nav" aria-label="Primary">
-          <ul className="synthora-nav__links">
+          <motion.ul
+            className="synthora-nav__links"
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.57, delay: 0.12, ease: easeOutExpo }}
+          >
             {navigationItems.map((item) => {
               const isActive = currentPath === item.path;
               return (
@@ -73,10 +78,15 @@ const SharedHeader = () => {
                 </li>
               );
             })}
-          </ul>
+          </motion.ul>
         </nav>
 
-        <div className="synthora-shared-right">
+        <motion.div
+          className="synthora-shared-right"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.48, delay: 0.21, ease: easeOutExpo }}
+        >
           {!user ? (
             <Link className="synthora-login" to="/login">
               <span>Log in</span>
@@ -90,7 +100,7 @@ const SharedHeader = () => {
               <ProfileDropdown />
             </div>
           )}
-        </div>
+        </motion.div>
 
         <button
           className="synthora-menu-toggle"
