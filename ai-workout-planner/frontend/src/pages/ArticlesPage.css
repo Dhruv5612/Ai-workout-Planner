@@ -30,7 +30,7 @@
 .articles-ambient-glow.glow-2 {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.3) 0%, transparent 70%);
   top: 25%;
   right: 5%;
 }
@@ -160,7 +160,7 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #e2e8f0 0%, #f97316 100%);
+  background: linear-gradient(135deg, #e2e8f0 0%, #d4d4d8 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -195,9 +195,9 @@
 .tag-pill {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #e11d48;
+  background: rgba(225, 29, 72, 0.08);
+  border: 1px solid rgba(225, 29, 72, 0.2);
   padding: 0.2rem 0.6rem;
   border-radius: 9999px;
 }
@@ -220,7 +220,7 @@
   margin-left: auto;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #ef4444;
+  color: #e11d48;
   transition: transform 0.2s ease;
   cursor: pointer;
 }

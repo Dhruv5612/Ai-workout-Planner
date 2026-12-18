@@ -14,7 +14,7 @@ export const Tilt3DCard = ({
   className = '',
   style = {},
   maxTilt = 10,
-  glareColor = 'rgba(239, 68, 68, 0.18)',
+  glareColor = 'rgba(255, 255, 255, 0.08)',
   onClick,
   ...props
 }) => {

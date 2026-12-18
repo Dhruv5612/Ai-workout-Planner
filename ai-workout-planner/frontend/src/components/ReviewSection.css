@@ -51,7 +51,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 
     0 25px 65px rgba(0, 0, 0, 0.55), 
-    0 0 40px rgba(249, 115, 22, 0.08),
+    0 0 40px rgba(255, 255, 255, 0.08),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
   transition: all 0.35s ease;
 }
@@ -71,9 +71,9 @@
 }
 
 .spatial-star {
-  color: #ef4444;
+  color: #e11d48;
   font-size: 1.35rem;
-  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.45));
+  filter: drop-shadow(0 0 8px rgba(225, 29, 72, 0.45));
 }
 
 .review-achievement-tag {
@@ -82,10 +82,10 @@
   font-weight: 700;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(220, 38, 38, 0.1);
-  border: 1px solid rgba(220, 38, 38, 0.3);
-  color: #dc2626;
-  box-shadow: 0 0 15px rgba(220, 38, 38, 0.15);
+  background: rgba(190, 18, 60, 0.1);
+  border: 1px solid rgba(190, 18, 60, 0.3);
+  color: #be123c;
+  box-shadow: 0 0 15px rgba(190, 18, 60, 0.15);
 }
 
 .review-quote-text {
@@ -109,15 +109,15 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+  background: linear-gradient(135deg, #e11d48 0%, #d4d4d8 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #111115;
+  color: #0a0a0c;
   font-weight: 800;
   font-size: 1.25rem;
   font-family: var(--font-heading);
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+  box-shadow: 0 0 20px rgba(225, 29, 72, 0.35);
 }
 
 .author-details {
@@ -157,8 +157,8 @@
 
 .pagination-spatial-pill.active {
   width: 52px;
-  background: linear-gradient(90deg, #ef4444, #dc2626);
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+  background: linear-gradient(90deg, #e11d48, #be123c);
+  box-shadow: 0 0 15px rgba(225, 29, 72, 0.5);
 }
 
 .pagination-spatial-pill:hover:not(.active) {

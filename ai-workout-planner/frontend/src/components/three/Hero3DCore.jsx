@@ -29,14 +29,14 @@ const Hero3DCore = () => {
     container.appendChild(renderer.domElement);
 
     // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
     scene.add(ambientLight);
 
-    const crimsonLight = new THREE.PointLight(0xef4444, 5.5, 22);
-    crimsonLight.position.set(4, 4, 5);
-    scene.add(crimsonLight);
+    const rubyLight = new THREE.PointLight(0xe11d48, 6, 22);
+    rubyLight.position.set(4, 4, 5);
+    scene.add(rubyLight);
 
-    const platinumLight = new THREE.PointLight(0xe2e8f0, 3.5, 22);
+    const platinumLight = new THREE.PointLight(0xf4f4f5, 4.5, 22);
     platinumLight.position.set(-4, -3, 4);
     scene.add(platinumLight);
 
@@ -44,13 +44,13 @@ const Hero3DCore = () => {
     const coreGroup = new THREE.Group();
     scene.add(coreGroup);
 
-    // Inner Crimson Titanium TorusKnot
-    const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.38, 128, 24);
+    // Inner Brushed Titanium & Ruby TorusKnot
+    const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.36, 140, 28);
     const knotMat = new THREE.MeshStandardMaterial({
-      color: 0xef4444,
-      emissive: 0x7f1d1d,
-      metalness: 0.78,
-      roughness: 0.22,
+      color: 0x27272a,
+      emissive: 0x4c0519,
+      metalness: 0.88,
+      roughness: 0.16,
       wireframe: false,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
@@ -59,31 +59,31 @@ const Hero3DCore = () => {
     // Wireframe outer shell
     const wireGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xe2e8f0,
+      color: 0xa1a1aa,
       wireframe: true,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.14,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     coreGroup.add(wireMesh);
 
     // Orbiting Gyro Ring 1
-    const ring1Geo = new THREE.TorusGeometry(2.7, 0.035, 16, 100);
+    const ring1Geo = new THREE.TorusGeometry(2.7, 0.025, 16, 100);
     const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0xef4444,
+      color: 0xe11d48,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.55,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
     ring1.rotation.x = Math.PI / 3;
     coreGroup.add(ring1);
 
     // Orbiting Gyro Ring 2
-    const ring2Geo = new THREE.TorusGeometry(3.05, 0.025, 16, 100);
+    const ring2Geo = new THREE.TorusGeometry(3.05, 0.018, 16, 100);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0xf97316,
+      color: 0xe4e4e7,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.35,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2.rotation.y = Math.PI / 4;

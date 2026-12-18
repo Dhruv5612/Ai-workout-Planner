@@ -17,10 +17,10 @@
   -webkit-backdrop-filter: blur(32px) saturate(200%);
   border-radius: 32px;
   border: 1px solid rgba(226, 232, 240, 0.12);
-  border-top: 1px solid rgba(249, 115, 22, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(249, 115, 22, 0.2),
+    0 0 40px rgba(255, 255, 255, 0.2),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
   padding: 3rem 2.5rem;
   width: 100%;
@@ -36,8 +36,8 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #f97316, #e2e8f0);
-  box-shadow: 0 0 15px rgba(249, 115, 22, 0.6);
+  background: linear-gradient(90deg, #d4d4d8, #e2e8f0);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
 }
 
 .admin-login-header {
@@ -51,7 +51,7 @@
   color: #f8fafc;
   letter-spacing: -0.03em;
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #ffffff 40%, #f97316 100%);
+  background: linear-gradient(135deg, #ffffff 40%, #d4d4d8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -92,28 +92,28 @@
 }
 
 .admin-login-form input:focus {
-  border-color: #f97316;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.55);
+  border-color: #d4d4d8;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.55);
 }
 
 .admin-login-btn {
   padding: 1rem 1.5rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #f97316 0%, #e2e8f0 100%);
+  background: linear-gradient(135deg, #d4d4d8 0%, #e2e8f0 100%);
   border: none;
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 8px 25px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
   transition: all 0.25s ease;
   margin-top: 0.5rem;
 }
 
 .admin-login-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 35px rgba(249, 115, 22, 0.6);
+  box-shadow: 0 12px 35px rgba(255, 255, 255, 0.6);
 }
 
 .admin-login-footer {

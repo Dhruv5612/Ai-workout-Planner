@@ -31,7 +31,7 @@
   border: 1px solid rgba(226, 232, 240, 0.12);
   box-shadow: 
     0 20px 45px rgba(0, 0, 0, 0.55), 
-    0 0 30px rgba(239, 68, 68, 0.08),
+    0 0 30px rgba(225, 29, 72, 0.08),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -41,7 +41,7 @@
   border-color: rgba(226, 232, 240, 0.12);
   box-shadow: 
     0 24px 50px rgba(0, 0, 0, 0.55), 
-    0 0 35px rgba(239, 68, 68, 0.12),
+    0 0 35px rgba(225, 29, 72, 0.12),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -90,10 +90,10 @@
 }
 
 .spatial-shared-item.active {
-  color: #ef4444;
-  background: rgba(239, 68, 68, 0.09);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
+  color: #e11d48;
+  background: rgba(225, 29, 72, 0.09);
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  box-shadow: 0 0 15px rgba(225, 29, 72, 0.15);
 }
 
 .spatial-shared-actions {
@@ -118,19 +118,19 @@
 }
 
 .spatial-plan-btn.get-plan-glow {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-  color: #111115;
-  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #0a0a0c;
+  box-shadow: 0 4px 18px rgba(190, 18, 60, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
 }
 
 .spatial-plan-btn.get-plan-glow:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px rgba(220, 38, 38, 0.5), 0 0 25px rgba(239, 68, 68, 0.35);
-  color: #111115;
+  box-shadow: 0 8px 25px rgba(190, 18, 60, 0.5), 0 0 25px rgba(225, 29, 72, 0.35);
+  color: #0a0a0c;
 }
 
 .spatial-plan-btn.premium-active-glow {
-  background: linear-gradient(135deg, #a855f7 0%, #ef4444 100%);
+  background: linear-gradient(135deg, #a855f7 0%, #e11d48 100%);
   color: #ffffff;
   box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
@@ -160,8 +160,8 @@
 
 .spatial-shared-signin:hover {
   background: rgba(226, 232, 240, 0.12);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  border-color: rgba(225, 29, 72, 0.4);
+  color: #e11d48;
   transform: translateY(-1px);
 }
 

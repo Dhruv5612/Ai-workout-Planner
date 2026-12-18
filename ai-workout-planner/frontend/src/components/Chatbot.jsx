@@ -39,7 +39,7 @@ function Chatbot() {
           </motion.span>
           <div>
             <h4 style={{ margin: 0, color: '#f8fafc', fontSize: '1.1rem', fontWeight: '800' }}>Planfit AI Trainer</h4>
-            <span style={{ fontSize: '0.75rem', color: '#ef4444', fontWeight: '700' }}>● ONLINE & READY</span>
+            <span style={{ fontSize: '0.75rem', color: '#e11d48', fontWeight: '700' }}>● ONLINE & READY</span>
           </div>
         </div>
 
@@ -53,7 +53,7 @@ function Chatbot() {
                 transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                 style={{
                   alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
-                  background: m.sender === 'user' ? 'linear-gradient(135deg, #ef4444, #dc2626)' : 'rgba(255, 255, 255, 0.06)',
+                  background: m.sender === 'user' ? 'linear-gradient(135deg, #e11d48, #be123c)' : 'rgba(255, 255, 255, 0.06)',
                   color: '#f8fafc',
                   fontWeight: m.sender === 'user' ? '700' : '500',
                   padding: '0.75rem 1.1rem',

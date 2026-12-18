@@ -42,10 +42,10 @@
 }
 
 .spatial-feature-card:hover {
-  border-color: rgba(239, 68, 68, 0.3);
+  border-color: rgba(225, 29, 72, 0.3);
   box-shadow: 
     0 30px 70px rgba(0, 0, 0, 0.55), 
-    0 0 45px rgba(239, 68, 68, 0.12),
+    0 0 45px rgba(225, 29, 72, 0.12),
     inset 0 1px 1px rgba(255, 255, 255, 0.3);
 }
 
@@ -88,19 +88,19 @@
   border: 1px solid rgba(255, 255, 255, 0.04);
   font-size: 0.92rem;
   font-weight: 600;
-  color: #18181d;
+  color: #121216;
   transition: all 0.2s ease;
 }
 
 .highlight-pill:hover {
-  background: rgba(239, 68, 68, 0.06);
-  border-color: rgba(239, 68, 68, 0.25);
-  color: #ef4444;
+  background: rgba(225, 29, 72, 0.06);
+  border-color: rgba(225, 29, 72, 0.25);
+  color: #e11d48;
   transform: translateX(4px);
 }
 
 .pill-check {
-  color: #dc2626;
+  color: #be123c;
   font-weight: 800;
 }
 
@@ -145,8 +145,8 @@
   border-radius: 9999px;
   background: #cbd5e1;
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #ef4444;
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  color: #e11d48;
   font-size: 0.75rem;
   font-family: var(--font-display);
   font-weight: 800;

@@ -19,7 +19,7 @@
 .glow-top {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.35) 0%, transparent 70%);
   top: 5%;
   right: 10%;
 }
@@ -27,7 +27,7 @@
 .glow-bottom {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
   bottom: 10%;
   left: 5%;
 }
@@ -100,8 +100,8 @@
 }
 
 .search-input:focus {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25), 0 8px 25px rgba(239, 68, 68, 0.15);
+  border-color: #e11d48;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.25), 0 8px 25px rgba(225, 29, 72, 0.15);
 }
 
 .search-input::placeholder {
@@ -129,17 +129,17 @@
 
 .category-btn:hover {
   background: rgba(226, 232, 240, 0.12);
-  border-color: rgba(239, 68, 68, 0.35);
-  color: #ef4444;
+  border-color: rgba(225, 29, 72, 0.35);
+  color: #e11d48;
   transform: translateY(-2px);
 }
 
 .category-btn.active {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-  color: #111115;
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  color: #0a0a0c;
   border-color: transparent;
   font-weight: 800;
-  box-shadow: 0 4px 18px rgba(220, 38, 38, 0.4);
+  box-shadow: 0 4px 18px rgba(190, 18, 60, 0.4);
   transform: translateY(-2px);
 }
 
@@ -169,8 +169,8 @@
 
 .exercise-card:hover {
   transform: translateY(-8px) scale(1.01);
-  border-color: rgba(239, 68, 68, 0.35);
-  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 40px rgba(239, 68, 68, 0.15);
+  border-color: rgba(225, 29, 72, 0.35);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 40px rgba(225, 29, 72, 0.15);
 }
 
 .exercise-image-pod {
@@ -243,10 +243,10 @@
 }
 
 .diff-beginner {
-  background: rgba(220, 38, 38, 0.15);
-  border: 1px solid rgba(220, 38, 38, 0.4);
-  color: #dc2626;
-  box-shadow: 0 0 15px rgba(220, 38, 38, 0.2);
+  background: rgba(190, 18, 60, 0.15);
+  border: 1px solid rgba(190, 18, 60, 0.4);
+  color: #be123c;
+  box-shadow: 0 0 15px rgba(190, 18, 60, 0.2);
 }
 
 .diff-intermediate {
@@ -295,9 +295,9 @@
   font-weight: 600;
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.22);
-  color: #ef4444;
+  background: rgba(225, 29, 72, 0.08);
+  border: 1px solid rgba(225, 29, 72, 0.22);
+  color: #e11d48;
 }
 
 .exercise-instructions {
