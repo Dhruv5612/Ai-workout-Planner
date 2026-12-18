@@ -1,197 +1,213 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import Hero3DCore from './three/Hero3DCore';
-import { Tilt3DCard, MagneticMotion } from './motion/MotionPrimitives';
+import { useAuth } from '../context/AuthContext';
+import ProfileDropdown from './ProfileDropdown';
 import './HeroSection.css';
 
-const HeroSection = () => {
-  return (
-    <section className="spatial-hero">
-      {/* Ambient background glows */}
-      <div className="hero-ambient-glow glow-cyan"></div>
-      <div className="hero-ambient-glow glow-purple"></div>
-      <div className="hero-ambient-glow glow-pink"></div>
+const easeOutExpo = [0.22, 1, 0.36, 1];
 
-      <div className="spatial-hero-container">
-        {/* Left Column: Staggered Motion Typography & Magnetic Actions */}
-        <motion.div
-          className="spatial-hero-text"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-        >
+const HeroSection = () => {
+  const { user } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v && v.readyState >= 2) {
+      setVideoReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  return (
+    <header className={`synthora-hero ${menuOpen ? 'menu-open' : ''}`} id="top">
+      <div className="synthora-hero__floor" aria-hidden="true"></div>
+      <div className="synthora-hero__glow" aria-hidden="true">
+        <video
+          ref={videoRef}
+          className={videoReady ? 'is-on' : ''}
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/6ad9485f-ab40-444b-bd3c-40dcb9bd0e2f.mp4"
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          onLoadedData={() => setVideoReady(true)}
+        />
+      </div>
+
+      <div className="synthora-stage">
+        <div className="synthora-topbar">
           <motion.div
-            className="genz-pill"
-            variants={{
-              hidden: { opacity: 0, y: 18, scale: 0.92 },
-              visible: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 220, damping: 20 } },
-            }}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.54, delay: 0.04, ease: easeOutExpo }}
           >
-            <span className="pill-dot"></span>
-            <span>NEXT-GEN 3D AI FITNESS 2.0 ✦ LOCKED IN</span>
+            <Link className="synthora-logo" to="/" aria-label="Planfit home">
+              <svg className="synthora-logo__mark" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#fff"
+                  fillRule="evenodd"
+                  d="M0 12a12 12 0 1 0 24 0a12 12 0 1 0-24 0ZM10.9 6.8Q12.4 11 16.6 12.5Q12.4 14 10.9 18.2Q9.4 14 5.2 12.5Q9.4 11 10.9 6.8ZM14.8 8a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0Z"
+                />
+              </svg>
+              <span className="synthora-logo__word">Planfit</span>
+            </Link>
+          </motion.div>
+
+          <nav className="synthora-nav" aria-label="Primary">
+            <motion.ul
+              className="synthora-nav__links"
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.57, delay: 0.12, ease: easeOutExpo }}
+            >
+              <li><Link to="/planner">Planner</Link></li>
+              <li><Link to="/exercises">Exercises</Link></li>
+              <li><Link to="/tools">AI Tools</Link></li>
+              <li><Link to="/articles">Articles</Link></li>
+              <li><Link to="/pricing">Pricing</Link></li>
+            </motion.ul>
+          </nav>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.48, delay: 0.21, ease: easeOutExpo }}
+          >
+            {!user ? (
+              <Link className="synthora-login" to="/login">
+                <span>Log in</span>
+                <svg viewBox="0 0 17 18" fill="none" stroke="#fff" strokeWidth="1.3" aria-hidden="true">
+                  <circle cx="8.5" cy="6.25" r="4.1" />
+                  <path d="M1.2 17.3A7.3 4.3 0 0 1 15.8 17.3" strokeLinecap="round" />
+                </svg>
+              </Link>
+            ) : (
+              <div className="synthora-login">
+                <ProfileDropdown />
+              </div>
+            )}
+          </motion.div>
+
+          <button
+            className="synthora-menu-toggle"
+            type="button"
+            aria-expanded={menuOpen ? 'true' : 'false'}
+            aria-controls="synthora-mobile-menu"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <span></span>
+            <b className="sr-only">{menuOpen ? 'Close menu' : 'Menu'}</b>
+          </button>
+        </div>
+
+        <div className="synthora-menu-panel" id="synthora-mobile-menu">
+          <ul>
+            <li><Link to="/planner" onClick={() => setMenuOpen(false)}>Planner</Link></li>
+            <li><Link to="/exercises" onClick={() => setMenuOpen(false)}>Exercises</Link></li>
+            <li><Link to="/tools" onClick={() => setMenuOpen(false)}>AI Tools</Link></li>
+            <li><Link to="/articles" onClick={() => setMenuOpen(false)}>Articles</Link></li>
+            <li><Link to="/pricing" onClick={() => setMenuOpen(false)}>Pricing</Link></li>
+          </ul>
+          <hr />
+          {!user ? (
+            <Link to="/login" onClick={() => setMenuOpen(false)}>
+              Log in
+              <svg viewBox="0 0 17 18" fill="none" stroke="#fff" strokeWidth="1.3" width="18" height="19" aria-hidden="true">
+                <circle cx="8.5" cy="6.25" r="4.1" />
+                <path d="M1.2 17.3A7.3 4.3 0 0 1 15.8 17.3" strokeLinecap="round" />
+              </svg>
+            </Link>
+          ) : (
+            <Link to="/profile" onClick={() => setMenuOpen(false)}>
+              Profile
+            </Link>
+          )}
+        </div>
+
+        <main className="synthora-content">
+          <motion.div
+            initial={{ opacity: 0, clipPath: 'inset(0 48% 0 48% round 100px)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0% 0% 0% round 100px)' }}
+            transition={{ duration: 0.56, delay: 0.28, ease: easeOutExpo }}
+          >
+            <Link className="synthora-badge" to="/pricing">
+              <span className="synthora-badge__new">New</span>
+              <span className="synthora-badge__text">Simple Pricing</span>
+              <svg className="synthora-badge__sun" viewBox="0 0 9 9" aria-hidden="true">
+                <g fill="var(--c-sun)">
+                  <circle cx="4.5" cy="4.5" r="2.4" />
+                  <circle cx="7.9" cy="4.5" r="0.7" />
+                  <circle cx="6.904" cy="6.904" r="0.7" />
+                  <circle cx="4.5" cy="7.9" r="0.7" />
+                  <circle cx="2.096" cy="6.904" r="0.7" />
+                  <circle cx="1.1" cy="4.5" r="0.7" />
+                  <circle cx="2.096" cy="2.096" r="0.7" />
+                  <circle cx="4.5" cy="1.1" r="0.7" />
+                  <circle cx="6.904" cy="2.096" r="0.7" />
+                </g>
+              </svg>
+            </Link>
           </motion.div>
 
           <motion.h1
-            className="spatial-hero-title"
-            variants={{
-              hidden: { opacity: 0, y: 28, rotateX: 12 },
-              visible: { opacity: 1, y: 0, rotateX: 0, transition: { type: 'spring', stiffness: 170, damping: 22 } },
-            }}
+            className="synthora-hero__title"
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)', y: 10 }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', y: 0 }}
+            transition={{ duration: 0.92, delay: 0.46, ease: easeOutExpo }}
           >
-            Hyper-Personalized <br />
-            <span className="holo-aurora">AI Workouts</span> Built <br />
-            For Your Gains.
+            Empowering your fitness with practical AI workouts
           </motion.h1>
 
           <motion.p
-            className="spatial-hero-sub"
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
-            }}
+            className="synthora-hero__lede"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.57, delay: 0.95, ease: easeOutExpo }}
           >
-            Say goodbye to boring templates. Our neural fitness engine crafts adaptive daily splits, real-time rep guidance, and macro-tuned meals tailored to your exact gym gear and vibe. Zero fluff. Pure results.
+            We help lifters design, track and smash personalized training splits with adaptive AI coaching and macro-tuned nutrition.
           </motion.p>
 
-          <motion.div
-            className="spatial-hero-cta-group"
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 22 } },
-            }}
-          >
-            <MagneticMotion>
-              <Link to="/tools" className="spatial-btn-primary">
-                <span>⚡ Generate AI Split</span>
-                <span className="btn-arrow">→</span>
+          <div className="synthora-cta">
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.56, delay: 1.15, ease: easeOutExpo }}
+            >
+              <Link className="synthora-btn synthora-btn--solid" to="/tools">
+                Start Free
               </Link>
-            </MagneticMotion>
-            <MagneticMotion>
-              <Link to="/pricing" className="spatial-btn-glass">
-                <span>✦ Get Pro Plan</span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.56, delay: 1.25, ease: easeOutExpo }}
+            >
+              <Link className="synthora-btn synthora-btn--glass" to="/planner">
+                <svg viewBox="0 0 11 11" aria-hidden="true">
+                  <path
+                    fill="#fff"
+                    fillRule="evenodd"
+                    d="M0 5.5a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0ZM4.2 3.4L7.8 5.5L4.2 7.6Z"
+                  />
+                </svg>
+                <span>Open Planner</span>
               </Link>
-            </MagneticMotion>
-          </motion.div>
-
-          <motion.div
-            className="hero-proof-strip"
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-            }}
-          >
-            <div className="avatar-group">
-              <span className="avatar-pill">🔥</span>
-              <span className="avatar-pill">⚡</span>
-              <span className="avatar-pill">💪</span>
-              <span className="avatar-pill">🎯</span>
-            </div>
-            <div className="proof-text">
-              <strong>1,000,000+</strong> lifters leveling up worldwide • <span className="highlight-tag">4.9 ★ Rating</span>
-            </div>
-          </motion.div>
-        </motion.div>
-
-        {/* Right Column: Real 3D WebGL Core + Interactive 3D Tilt Glass Hub */}
-        <motion.div
-          className="spatial-hero-visual"
-          initial={{ opacity: 0, scale: 0.9, rotateY: -12 }}
-          animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-          transition={{ type: 'spring', stiffness: 140, damping: 20, delay: 0.15 }}
-        >
-          {/* Real-time Three.js WebGL Core behind the glass card */}
-          <Hero3DCore />
-
-          {/* Main Spatial 3D Tilt Glass Card */}
-          <Tilt3DCard maxTilt={12} glareColor="rgba(0, 245, 255, 0.22)">
-            <div className="spatial-hub-card glass-panel" style={{ position: 'relative', zIndex: 2 }}>
-              <div className="hub-card-header depth-layer-1">
-                <div className="hub-status-pill">
-                  <span className="status-blink"></span>
-                  <span>AI TRAINER ACTIVE</span>
-                </div>
-                <span className="hub-time">DAY 14 / 30</span>
-              </div>
-
-              <div className="hub-exercise-preview depth-layer-2">
-                <div className="exercise-icon-badge">🏋️‍♂️</div>
-                <div className="exercise-info">
-                  <h4>Incline Dumbbell Press</h4>
-                  <p>Chest & Front Delts • Hypertrophy Split</p>
-                </div>
-                <span className="genz-pill purple">SET 3 / 4</span>
-              </div>
-
-              <div className="hub-metric-row depth-layer-1">
-                <div className="metric-box">
-                  <span className="metric-label">WEIGHT</span>
-                  <span className="metric-val">28 <small>kg</small></span>
-                </div>
-                <div className="metric-box">
-                  <span className="metric-label">TARGET REPS</span>
-                  <span className="metric-val">10 <small>reps</small></span>
-                </div>
-                <div className="metric-box">
-                  <span className="metric-label">FORM ACCURACY</span>
-                  <span className="metric-val neon-accent">99.4%</span>
-                </div>
-              </div>
-
-              <div className="hub-ai-quote depth-layer-1">
-                <span className="ai-sparkle">✦</span>
-                <p>“Slight pause at the stretch. Control the eccentric phase for max chest activation.”</p>
-              </div>
-            </div>
-          </Tilt3DCard>
-
-          {/* Floating Spatial Satellite Card 1 */}
-          <motion.div
-            className="spatial-floating-tag tag-streak glass-panel"
-            animate={{ y: [0, -10, 0], rotate: [0, 1.5, 0] }}
-            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ zIndex: 3 }}
-          >
-            <span className="tag-emoji">🔥</span>
-            <div>
-              <strong>7 Day Streak</strong>
-              <small>Locked in • +250 XP</small>
-            </div>
-          </motion.div>
-
-          {/* Floating Spatial Satellite Card 2 */}
-          <motion.div
-            className="spatial-floating-tag tag-macros glass-panel"
-            animate={{ y: [0, 10, 0], rotate: [0, -1.5, 0] }}
-            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-            style={{ zIndex: 3 }}
-          >
-            <span className="tag-emoji">🥑</span>
-            <div>
-              <strong>Macros Synced</strong>
-              <small>185g Protein • Target Hit</small>
-            </div>
-          </motion.div>
-
-          {/* Floating Spatial Satellite Card 3 */}
-          <motion.div
-            className="spatial-floating-tag tag-bpm glass-panel"
-            animate={{ y: [0, -8, 0], x: [0, 4, 0] }}
-            transition={{ duration: 3.9, repeat: Infinity, ease: 'easeInOut', delay: 1.1 }}
-            style={{ zIndex: 3 }}
-          >
-            <span className="tag-emoji">⚡</span>
-            <div>
-              <strong>Peak Intensity</strong>
-              <small>Zone 4 • 640 kcal burnt</small>
-            </div>
-          </motion.div>
-        </motion.div>
+            </motion.div>
+          </div>
+        </main>
       </div>
-    </section>
+    </header>
   );
 };
 
