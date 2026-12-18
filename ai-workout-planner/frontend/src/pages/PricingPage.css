@@ -20,7 +20,7 @@
 .pricing-ambient-glow.glow-1 {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.4) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.4) 0%, transparent 70%);
   top: 10%;
   left: 10%;
 }
@@ -95,18 +95,18 @@
 
 .pricing-card.spatial-featured {
   background: linear-gradient(135deg, #cbd5e1 0%, #cbd5e1 100%);
-  border: 1px solid rgba(225, 29, 72, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 
     0 25px 60px rgba(0, 0, 0, 0.55), 
-    0 0 45px rgba(225, 29, 72, 0.18),
+    0 0 45px rgba(255, 255, 255, 0.06),
     inset 0 1px 1px rgba(255, 255, 255, 0.35);
 }
 
 .pricing-card.spatial-featured:hover {
-  border-color: #e11d48;
+  border-color: #d4af37;
   box-shadow: 
     0 35px 75px rgba(0, 0, 0, 0.55), 
-    0 0 60px rgba(225, 29, 72, 0.3),
+    0 0 60px rgba(255, 255, 255, 0.06),
     inset 0 1px 1px rgba(255, 255, 255, 0.45);
 }
 
@@ -115,8 +115,8 @@
   top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-  color: #0a0a0c;
+  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
+  color: #09090b;
   font-family: var(--font-display);
   font-size: 0.76rem;
   font-weight: 800;
@@ -124,7 +124,7 @@
   border-radius: 9999px;
   letter-spacing: 0.05em;
   white-space: nowrap;
-  box-shadow: 0 4px 18px rgba(225, 29, 72, 0.4);
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.4);
 }
 
 .plan-level-pill {
@@ -141,9 +141,9 @@
 }
 
 .plan-level-pill.pro {
-  background: rgba(225, 29, 72, 0.15);
-  border: 1px solid rgba(225, 29, 72, 0.35);
-  color: #e11d48;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4af37;
 }
 
 .plan-header h3 {
@@ -204,13 +204,13 @@
 
 .check-icon {
   font-weight: 800;
-  color: #be123c;
+  color: #c59b27;
   font-size: 1.1rem;
 }
 
 .check-icon.pro {
-  color: #e11d48;
-  text-shadow: 0 0 10px rgba(225, 29, 72, 0.6);
+  color: #d4af37;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
 }
 
 .plan-btn {
@@ -244,7 +244,7 @@
   text-align: center;
   padding: 4rem 2rem;
   margin-bottom: 5rem;
-  border-color: rgba(225, 29, 72, 0.4);
+  border-color: rgba(212, 175, 55, 0.4);
 }
 
 .active-crown {
@@ -274,9 +274,9 @@
 .perk-chip {
   padding: 0.6rem 1.25rem;
   border-radius: 9999px;
-  background: rgba(190, 18, 60, 0.1);
-  border: 1px solid rgba(190, 18, 60, 0.3);
-  color: #be123c;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #c59b27;
   font-weight: 600;
 }
 
@@ -308,7 +308,7 @@
 }
 
 .pro-col {
-  color: #e11d48;
+  color: #d4af37;
 }
 
 .comparison-row {
@@ -334,7 +334,7 @@
 }
 
 .feature-premium.check {
-  color: #be123c;
+  color: #c59b27;
   font-weight: 700;
 }
 

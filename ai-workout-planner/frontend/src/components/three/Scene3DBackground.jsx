@@ -42,10 +42,10 @@ const Scene3DBackground = () => {
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#f4f4f5'), // Platinum White
-      new THREE.Color('#a1a1aa'), // Brushed Titanium
-      new THREE.Color('#e11d48'), // Ruby Crimson (subtle accent)
-      new THREE.Color('#71717a'), // Graphite Zinc
+      new THREE.Color('#d4af37'), // Champagne Gold
+      new THREE.Color('#f5d061'), // Soft Gold Highlight
+      new THREE.Color('#fafaf9'), // Warm Ivory
+      new THREE.Color('#71717a'), // Matte Onyx Zinc
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -97,10 +97,10 @@ const Scene3DBackground = () => {
 
     const torusGeo = new THREE.TorusGeometry(3.6, 0.7, 12, 36);
     const torusMat = new THREE.MeshBasicMaterial({
-      color: 0xe11d48,
+      color: 0xd4af37,
       wireframe: true,
       transparent: true,
-      opacity: 0.1,
+      opacity: 0.12,
     });
     const floatingTorus = new THREE.Mesh(torusGeo, torusMat);
     floatingTorus.position.set(22, -4, -18);

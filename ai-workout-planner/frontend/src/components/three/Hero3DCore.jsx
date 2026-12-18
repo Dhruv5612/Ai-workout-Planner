@@ -32,25 +32,25 @@ const Hero3DCore = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
     scene.add(ambientLight);
 
-    const rubyLight = new THREE.PointLight(0xe11d48, 6, 22);
-    rubyLight.position.set(4, 4, 5);
-    scene.add(rubyLight);
+    const goldLight = new THREE.PointLight(0xd4af37, 6.5, 22);
+    goldLight.position.set(4, 4, 5);
+    scene.add(goldLight);
 
-    const platinumLight = new THREE.PointLight(0xf4f4f5, 4.5, 22);
-    platinumLight.position.set(-4, -3, 4);
-    scene.add(platinumLight);
+    const ivoryLight = new THREE.PointLight(0xfafaf9, 4.2, 22);
+    ivoryLight.position.set(-4, -3, 4);
+    scene.add(ivoryLight);
 
     // Group for mouse interaction
     const coreGroup = new THREE.Group();
     scene.add(coreGroup);
 
-    // Inner Brushed Titanium & Ruby TorusKnot
+    // Inner Brushed Onyx & Champagne Gold TorusKnot
     const knotGeo = new THREE.TorusKnotGeometry(1.35, 0.36, 140, 28);
     const knotMat = new THREE.MeshStandardMaterial({
-      color: 0x27272a,
-      emissive: 0x4c0519,
+      color: 0xd4af37,
+      emissive: 0x3b2804,
       metalness: 0.88,
-      roughness: 0.16,
+      roughness: 0.18,
       wireframe: false,
     });
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
@@ -59,7 +59,7 @@ const Hero3DCore = () => {
     // Wireframe outer shell
     const wireGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xa1a1aa,
+      color: 0xe4e4e7,
       wireframe: true,
       transparent: true,
       opacity: 0.14,
@@ -70,9 +70,9 @@ const Hero3DCore = () => {
     // Orbiting Gyro Ring 1
     const ring1Geo = new THREE.TorusGeometry(2.7, 0.025, 16, 100);
     const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0xe11d48,
+      color: 0xd4af37,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.58,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
     ring1.rotation.x = Math.PI / 3;

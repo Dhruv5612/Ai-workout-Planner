@@ -15,10 +15,10 @@
   -webkit-backdrop-filter: blur(32px) saturate(200%);
   border-radius: 32px;
   border: 1px solid rgba(226, 232, 240, 0.12);
-  border-top: 1px solid rgba(225, 29, 72, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     0 30px 80px rgba(0, 0, 0, 0.55),
-    0 0 50px rgba(225, 29, 72, 0.12),
+    0 0 50px rgba(255, 255, 255, 0.06),
     inset 0 1px 1px rgba(255, 255, 255, 0.3);
   padding: 3.5rem 3rem;
   width: 100%;
@@ -35,8 +35,8 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #e11d48, #d4d4d8, #e2e8f0);
-  box-shadow: 0 0 15px rgba(225, 29, 72, 0.6);
+  background: linear-gradient(90deg, #d4af37, #d4d4d8, #e2e8f0);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
 }
 
 .auth-header {
@@ -50,7 +50,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   margin-bottom: 0.5rem;
-  background: linear-gradient(135deg, #ffffff 40%, #e11d48 100%);
+  background: linear-gradient(135deg, #ffffff 40%, #d4af37 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -99,9 +99,9 @@
 }
 
 .form-group input:focus {
-  border-color: #e11d48;
+  border-color: #d4af37;
   background: rgba(12, 17, 30, 0.9);
-  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22), inset 0 2px 4px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06), inset 0 2px 4px rgba(0, 0, 0, 0.55);
 }
 
 .form-group input::placeholder {
@@ -129,12 +129,12 @@
 .checkbox-label input[type="checkbox"] {
   width: 17px;
   height: 17px;
-  accent-color: #e11d48;
+  accent-color: #d4af37;
   border-radius: 4px;
 }
 
 .forgot-link {
-  color: #e11d48;
+  color: #d4af37;
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
@@ -142,13 +142,13 @@
 }
 
 .forgot-link:hover {
-  color: #be123c;
-  text-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
+  color: #c59b27;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
 }
 
 .auth-button {
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
-  color: #0a0a0c;
+  background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
+  color: #09090b;
   border: none;
   padding: 1rem 2rem;
   border-radius: var(--radius-pill);
@@ -158,12 +158,12 @@
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   margin-top: 0.75rem;
-  box-shadow: 0 4px 20px rgba(190, 18, 60, 0.35);
+  box-shadow: 0 4px 20px rgba(197, 155, 39, 0.35);
 }
 
 .auth-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(190, 18, 60, 0.55), 0 0 25px rgba(225, 29, 72, 0.35);
+  box-shadow: 0 8px 28px rgba(197, 155, 39, 0.55), 0 0 25px rgba(212, 175, 55, 0.35);
 }
 
 .auth-button:disabled {
@@ -195,14 +195,14 @@
 }
 
 .auth-link {
-  color: #e11d48;
+  color: #d4af37;
   text-decoration: none;
   font-weight: 700;
   transition: color 0.25s ease;
 }
 
 .auth-link:hover {
-  color: #be123c;
+  color: #c59b27;
   text-decoration: underline;
 }
 

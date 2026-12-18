@@ -30,7 +30,7 @@
 .articles-ambient-glow.glow-2 {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
   top: 25%;
   right: 5%;
 }
@@ -195,9 +195,9 @@
 .tag-pill {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #e11d48;
-  background: rgba(225, 29, 72, 0.08);
-  border: 1px solid rgba(225, 29, 72, 0.2);
+  color: #d4af37;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 0.2rem 0.6rem;
   border-radius: 9999px;
 }
@@ -220,7 +220,7 @@
   margin-left: auto;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #e11d48;
+  color: #d4af37;
   transition: transform 0.2s ease;
   cursor: pointer;
 }

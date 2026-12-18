@@ -75,8 +75,8 @@ const Header = () => {
                       position: 'absolute',
                       inset: 0,
                       borderRadius: '9999px',
-                      background: 'rgba(225, 29, 72, 0.14)',
-                      border: '1px solid rgba(225, 29, 72, 0.4)',
+                      background: 'rgba(212, 175, 55, 0.14)',
+                      border: '1px solid rgba(212, 175, 55, 0.4)',
                       zIndex: -1,
                     }}
                     transition={{ type: 'spring', stiffness: 320, damping: 28 }}

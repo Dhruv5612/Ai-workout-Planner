@@ -22,7 +22,7 @@
 .glow-cyan {
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(225, 29, 72, 0.45) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, transparent 70%);
   top: 15%;
   left: 5%;
   animation: floatSlow 12s ease-in-out infinite alternate;
@@ -75,8 +75,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #e11d48;
-  box-shadow: 0 0 10px #e11d48;
+  background: #d4af37;
+  box-shadow: 0 0 10px #d4af37;
   animation: blinkDot 1.5s infinite;
 }
 
@@ -159,7 +159,7 @@
 }
 
 .highlight-tag {
-  color: #e11d48;
+  color: #d4af37;
   font-weight: 700;
 }
 
@@ -184,7 +184,7 @@
   border-radius: 28px;
   box-shadow: 
     0 25px 60px rgba(0, 0, 0, 0.55), 
-    0 0 40px rgba(225, 29, 72, 0.1),
+    0 0 40px rgba(255, 255, 255, 0.06),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
   transform: rotateY(-6deg) rotateX(4deg);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
@@ -194,7 +194,7 @@
   transform: rotateY(0deg) rotateX(0deg) translateY(-6px);
   box-shadow: 
     0 35px 75px rgba(0, 0, 0, 0.55), 
-    0 0 55px rgba(225, 29, 72, 0.22),
+    0 0 55px rgba(255, 255, 255, 0.06),
     inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
@@ -211,9 +211,9 @@
   gap: 0.5rem;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(190, 18, 60, 0.1);
-  border: 1px solid rgba(190, 18, 60, 0.3);
-  color: #be123c;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: #c59b27;
   font-size: 0.75rem;
   font-weight: 800;
   font-family: var(--font-display);
@@ -224,8 +224,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #be123c;
-  box-shadow: 0 0 8px #be123c;
+  background: #c59b27;
+  box-shadow: 0 0 8px #c59b27;
 }
 
 .hub-time {
@@ -311,8 +311,8 @@
 }
 
 .metric-val.neon-accent {
-  color: #e11d48;
-  text-shadow: 0 0 15px rgba(225, 29, 72, 0.5);
+  color: #d4af37;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
 }
 
 .hub-ai-quote {
@@ -320,13 +320,13 @@
   align-items: flex-start;
   gap: 0.75rem;
   padding: 1rem 1.1rem;
-  background: rgba(225, 29, 72, 0.05);
-  border: 1px solid rgba(225, 29, 72, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
 }
 
 .ai-sparkle {
-  color: #e11d48;
+  color: #d4af37;
   font-size: 1.1rem;
   flex-shrink: 0;
   margin-top: 1px;
@@ -386,8 +386,8 @@
 .tag-macros {
   bottom: 25px;
   left: -40px;
-  border-color: rgba(190, 18, 60, 0.4);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(190, 18, 60, 0.2);
+  border-color: rgba(197, 155, 39, 0.4);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(255, 255, 255, 0.04);
   animation-delay: 1.5s;
 }
 

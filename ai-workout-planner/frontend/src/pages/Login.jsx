@@ -230,7 +230,7 @@ function Login() {
                     <h1>Enter Login Code</h1>
                     <p>
                       We sent a 6-digit verification code to <br />
-                      <strong style={{ color: '#e11d48' }}>{targetEmail}</strong>
+                      <strong style={{ color: '#d4af37' }}>{targetEmail}</strong>
                     </p>
                   </div>
 
@@ -254,7 +254,7 @@ function Login() {
                           fontSize: '1.8rem',
                           fontWeight: '800',
                           textAlign: 'center',
-                          color: '#e11d48',
+                          color: '#d4af37',
                           fontFamily: 'monospace',
                           padding: '1rem'
                         }}
@@ -305,7 +305,7 @@ function Login() {
                         style={{
                           background: 'none',
                           border: 'none',
-                          color: resendCooldown > 0 ? 'rgba(226, 232, 240, 0.4)' : '#e11d48',
+                          color: resendCooldown > 0 ? 'rgba(226, 232, 240, 0.4)' : '#d4af37',
                           cursor: resendCooldown > 0 ? 'default' : 'pointer',
                           fontWeight: '700'
                         }}
