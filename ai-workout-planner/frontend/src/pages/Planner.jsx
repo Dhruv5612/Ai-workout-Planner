@@ -25,14 +25,14 @@ function Planner() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
           <ScrollReveal3D delay={0.08}>
-            <Tilt3DCard maxTilt={5} glareColor="rgba(0, 245, 255, 0.14)">
+            <Tilt3DCard maxTilt={5} glareColor="rgba(212, 175, 55, 0.16)">
               <div className="glass-panel" style={{ padding: '2.5rem' }}>
                 <WorkoutForm />
               </div>
             </Tilt3DCard>
           </ScrollReveal3D>
           <ScrollReveal3D delay={0.14}>
-            <Tilt3DCard maxTilt={5} glareColor="rgba(0, 245, 160, 0.14)">
+            <Tilt3DCard maxTilt={5} glareColor="rgba(16, 185, 129, 0.16)">
               <div className="glass-panel" style={{ padding: '2.5rem' }}>
                 <MealPlan />
               </div>

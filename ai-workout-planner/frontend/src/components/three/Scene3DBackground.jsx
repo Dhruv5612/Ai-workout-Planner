@@ -42,8 +42,8 @@ const Scene3DBackground = () => {
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#d4af37'), // Champagne Gold
-      new THREE.Color('#f5d061'), // Soft Gold Highlight
+      new THREE.Color('#d4af37'), // Champagne Gold (15%)
+      new THREE.Color('#10b981'), // Emerald Jade (15%)
       new THREE.Color('#fafaf9'), // Warm Ivory
       new THREE.Color('#71717a'), // Matte Onyx Zinc
     ];
@@ -86,10 +86,10 @@ const Scene3DBackground = () => {
     // 3. Subtle Floating Wireframe Polyhedra in Depth
     const icoGeo = new THREE.IcosahedronGeometry(3.2, 1);
     const icoMat = new THREE.MeshBasicMaterial({
-      color: 0x52525b,
+      color: 0x10b981,
       wireframe: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.15,
     });
     const floatingIco = new THREE.Mesh(icoGeo, icoMat);
     floatingIco.position.set(-22, 8, -14);

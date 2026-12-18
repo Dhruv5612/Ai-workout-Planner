@@ -39,7 +39,7 @@ function Chatbot() {
           </motion.span>
           <div>
             <h4 style={{ margin: 0, color: '#f8fafc', fontSize: '1.1rem', fontWeight: '800' }}>Planfit AI Trainer</h4>
-            <span style={{ fontSize: '0.75rem', color: '#d4af37', fontWeight: '700' }}>● ONLINE & READY</span>
+            <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: '700' }}>● ONLINE & READY</span>
           </div>
         </div>
 

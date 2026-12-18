@@ -36,9 +36,9 @@ const Hero3DCore = () => {
     goldLight.position.set(4, 4, 5);
     scene.add(goldLight);
 
-    const ivoryLight = new THREE.PointLight(0xfafaf9, 4.2, 22);
-    ivoryLight.position.set(-4, -3, 4);
-    scene.add(ivoryLight);
+    const emeraldLight = new THREE.PointLight(0x10b981, 5.0, 22);
+    emeraldLight.position.set(-4, -3, 4);
+    scene.add(emeraldLight);
 
     // Group for mouse interaction
     const coreGroup = new THREE.Group();
@@ -56,13 +56,13 @@ const Hero3DCore = () => {
     const knotMesh = new THREE.Mesh(knotGeo, knotMat);
     coreGroup.add(knotMesh);
 
-    // Wireframe outer shell
+    // Wireframe outer shell (Emerald Jade)
     const wireGeo = new THREE.IcosahedronGeometry(2.35, 1);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xe4e4e7,
+      color: 0x10b981,
       wireframe: true,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.22,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     coreGroup.add(wireMesh);
@@ -78,12 +78,12 @@ const Hero3DCore = () => {
     ring1.rotation.x = Math.PI / 3;
     coreGroup.add(ring1);
 
-    // Orbiting Gyro Ring 2
-    const ring2Geo = new THREE.TorusGeometry(3.05, 0.018, 16, 100);
+    // Orbiting Gyro Ring 2 (Emerald Jade)
+    const ring2Geo = new THREE.TorusGeometry(3.05, 0.022, 16, 100);
     const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0xe4e4e7,
+      color: 0x10b981,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.52,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
     ring2.rotation.y = Math.PI / 4;
