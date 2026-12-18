@@ -1,5 +1,8 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
+import Scene3DBackground from './components/three/Scene3DBackground';
+import { PageTransition3D } from './components/motion/MotionPrimitives';
 import Home from './pages/Home';
 import Planner from './pages/Planner';
 import ProfilePage from './pages/ProfilePage';
@@ -15,24 +18,33 @@ import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 
 function App() {
+  const location = useLocation();
+
   return (
-    <div>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/planner" element={<Planner />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/store" element={<StorePage />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/exercises" element={<ExercisePage />} />
-        <Route path="/articles" element={<ArticlesPage />} />
-        <Route path="/tools" element={<ToolsPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
-        <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-      </Routes>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="spatial-app-shell">
+        <Scene3DBackground />
+        <div className="spatial-app-content">
+          <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+              <Route path="/" element={<PageTransition3D><Home /></PageTransition3D>} />
+              <Route path="/planner" element={<PageTransition3D><Planner /></PageTransition3D>} />
+              <Route path="/profile" element={<PageTransition3D><ProfilePage /></PageTransition3D>} />
+              <Route path="/store" element={<PageTransition3D><StorePage /></PageTransition3D>} />
+              <Route path="/login" element={<PageTransition3D><Login /></PageTransition3D>} />
+              <Route path="/signup" element={<PageTransition3D><Signup /></PageTransition3D>} />
+              <Route path="/forgot-password" element={<PageTransition3D><ForgotPassword /></PageTransition3D>} />
+              <Route path="/exercises" element={<PageTransition3D><ExercisePage /></PageTransition3D>} />
+              <Route path="/articles" element={<PageTransition3D><ArticlesPage /></PageTransition3D>} />
+              <Route path="/tools" element={<PageTransition3D><ToolsPage /></PageTransition3D>} />
+              <Route path="/pricing" element={<PageTransition3D><PricingPage /></PageTransition3D>} />
+              <Route path="/admin/login" element={<PageTransition3D><AdminLogin /></PageTransition3D>} />
+              <Route path="/admin/dashboard" element={<PageTransition3D><AdminDashboard /></PageTransition3D>} />
+            </Routes>
+          </AnimatePresence>
+        </div>
+      </div>
+    </MotionConfig>
   );
 }
 

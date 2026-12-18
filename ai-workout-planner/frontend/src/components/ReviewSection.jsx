@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ScrollReveal3D, Tilt3DCard } from './motion/MotionPrimitives';
 import './ReviewSection.css';
 
 const ReviewSection = () => {
@@ -46,43 +48,59 @@ const ReviewSection = () => {
   return (
     <section className="spatial-review-section">
       <div className="spatial-review-container">
-        <div className="review-header-block">
-          <div className="genz-pill purple">
-            <span>✦ REAL REPS • REAL RESULTS</span>
-          </div>
-          <h2 className="review-title">
-            Loved By Over <span className="holo-aurora">1,000,000+</span> Fit Freaks
-          </h2>
-          <p className="review-subtitle">
-            See how lifters are transforming their bodies and mindset with AI guidance.
-          </p>
-        </div>
-
-        <div className="review-cards-wrapper">
-          <div className="spatial-review-card glass-panel">
-            <div className="review-top-meta">
-              <StarRating />
-              <span className="review-achievement-tag">{reviews[currentReview].tag}</span>
+        <ScrollReveal3D>
+          <div className="review-header-block">
+            <div className="genz-pill purple">
+              <span>✦ REAL REPS • REAL RESULTS</span>
             </div>
-
-            <p className="review-quote-text">“{reviews[currentReview].text}”</p>
-
-            <div className="review-author-row">
-              <div className="author-avatar-badge">
-                {reviews[currentReview].name.charAt(0)}
-              </div>
-              <div className="author-details">
-                <span className="author-name">{reviews[currentReview].name}</span>
-                <span className="author-role">{reviews[currentReview].role} • {reviews[currentReview].date}</span>
-              </div>
-            </div>
+            <h2 className="review-title">
+              Loved By Over <span className="holo-aurora">1,000,000+</span> Fit Freaks
+            </h2>
+            <p className="review-subtitle">
+              See how lifters are transforming their bodies and mindset with AI guidance.
+            </p>
           </div>
+        </ScrollReveal3D>
+
+        <div className="review-cards-wrapper" style={{ perspective: 1200 }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentReview}
+              initial={{ opacity: 0, rotateY: 16, scale: 0.94, x: 30 }}
+              animate={{ opacity: 1, rotateY: 0, scale: 1, x: 0 }}
+              exit={{ opacity: 0, rotateY: -16, scale: 0.94, x: -30 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+            >
+              <Tilt3DCard maxTilt={8} glareColor="rgba(157, 78, 221, 0.2)">
+                <div className="spatial-review-card glass-panel">
+                  <div className="review-top-meta depth-layer-1">
+                    <StarRating />
+                    <span className="review-achievement-tag">{reviews[currentReview].tag}</span>
+                  </div>
+
+                  <p className="review-quote-text depth-layer-2">“{reviews[currentReview].text}”</p>
+
+                  <div className="review-author-row depth-layer-1">
+                    <div className="author-avatar-badge">
+                      {reviews[currentReview].name.charAt(0)}
+                    </div>
+                    <div className="author-details">
+                      <span className="author-name">{reviews[currentReview].name}</span>
+                      <span className="author-role">{reviews[currentReview].role} • {reviews[currentReview].date}</span>
+                    </div>
+                  </div>
+                </div>
+              </Tilt3DCard>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <div className="review-pagination-dock">
           {reviews.map((_, index) => (
-            <button 
+            <motion.button
               key={index}
+              whileHover={{ scale: 1.25 }}
+              whileTap={{ scale: 0.9 }}
               className={`pagination-spatial-pill ${index === currentReview ? 'active' : ''}`}
               onClick={() => setCurrentReview(index)}
               aria-label={`View review ${index + 1}`}

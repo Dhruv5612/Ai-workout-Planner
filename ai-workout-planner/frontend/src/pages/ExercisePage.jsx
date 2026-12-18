@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import SharedHeader from '../components/SharedHeader';
+import { ScrollReveal3D, Tilt3DCard } from '../components/motion/MotionPrimitives';
 import './ExercisePage.css';
 
 const ExercisePage = () => {
@@ -184,13 +186,15 @@ const ExercisePage = () => {
       <div className="exercise-ambient-glow glow-top"></div>
       <div className="exercise-ambient-glow glow-bottom"></div>
 
-      <div className="exercise-header">
-        <div className="genz-pill">
-          <span>✦ 3D MOTION DATABASE • FORM PERFECTED</span>
+      <ScrollReveal3D>
+        <div className="exercise-header">
+          <div className="genz-pill">
+            <span>✦ 3D MOTION DATABASE • FORM PERFECTED</span>
+          </div>
+          <h1>The Next-Gen <span className="holo-aurora">Exercise Lab</span></h1>
+          <p>Master biomechanics, eliminate injury risk, and target exact muscle groups with neural instructions.</p>
         </div>
-        <h1>The Next-Gen <span className="holo-aurora">Exercise Lab</span></h1>
-        <p>Master biomechanics, eliminate injury risk, and target exact muscle groups with neural instructions.</p>
-      </div>
+      </ScrollReveal3D>
 
       <div className="exercise-controls">
         <div className="search-container">
@@ -218,51 +222,60 @@ const ExercisePage = () => {
       </div>
 
       <div className="exercises-grid">
-        {filteredExercises.map(exercise => (
-          <div key={exercise.id} className="exercise-card glass-panel">
-            <div className="exercise-image-pod">
-              {exercise.image ? (
-                <img 
-                  src={exercise.image} 
-                  alt={exercise.name} 
-                  className="exercise-img" 
-                  onError={(e) => { e.target.style.display = 'none'; }}
-                />
-              ) : null}
-              <div className="exercise-category-chip">
-                {exercise.category.toUpperCase()}
-              </div>
-            </div>
-            
-            <div className="exercise-content">
-              <div className="exercise-header-info">
-                <h3>{exercise.name}</h3>
-                <span className={`difficulty-badge diff-${exercise.difficulty.toLowerCase()}`}>
-                  {exercise.difficulty}
-                </span>
-              </div>
-              
-              <p className="exercise-description">{exercise.description}</p>
-              
-              <div className="muscle-groups">
-                <span className="muscle-label">TARGET MUSCLES</span>
-                <div className="muscle-tags">
-                  {exercise.muscleGroups.map((muscle, index) => (
-                    <span key={index} className="muscle-tag">{muscle}</span>
-                  ))}
+        {filteredExercises.map((exercise, idx) => (
+          <motion.div
+            key={exercise.id}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 200, damping: 22, delay: Math.min(idx * 0.05, 0.3) }}
+          >
+            <Tilt3DCard maxTilt={8} glareColor="rgba(0, 245, 255, 0.16)">
+              <div className="exercise-card glass-panel">
+                <div className="exercise-image-pod">
+                  {exercise.image ? (
+                    <img 
+                      src={exercise.image} 
+                      alt={exercise.name} 
+                      className="exercise-img" 
+                      onError={(e) => { e.target.style.display = 'none'; }}
+                    />
+                  ) : null}
+                  <div className="exercise-category-chip">
+                    {exercise.category.toUpperCase()}
+                  </div>
+                </div>
+                
+                <div className="exercise-content depth-layer-1">
+                  <div className="exercise-header-info">
+                    <h3>{exercise.name}</h3>
+                    <span className={`difficulty-badge diff-${exercise.difficulty.toLowerCase()}`}>
+                      {exercise.difficulty}
+                    </span>
+                  </div>
+                  
+                  <p className="exercise-description">{exercise.description}</p>
+                  
+                  <div className="muscle-groups">
+                    <span className="muscle-label">TARGET MUSCLES</span>
+                    <div className="muscle-tags">
+                      {exercise.muscleGroups.map((muscle, index) => (
+                        <span key={index} className="muscle-tag">{muscle}</span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="exercise-instructions">
+                    <span className="instructions-label">FORM EXECUTION CUES</span>
+                    <ol>
+                      {exercise.instructions.map((instruction, index) => (
+                        <li key={index}>{instruction}</li>
+                      ))}
+                    </ol>
+                  </div>
                 </div>
               </div>
-
-              <div className="exercise-instructions">
-                <span className="instructions-label">FORM EXECUTION CUES</span>
-                <ol>
-                  {exercise.instructions.map((instruction, index) => (
-                    <li key={index}>{instruction}</li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </div>
+            </Tilt3DCard>
+          </motion.div>
         ))}
       </div>
 

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import SharedHeader from '../components/SharedHeader';
+import { Tilt3DCard } from '../components/motion/MotionPrimitives';
 import './Login.css';
 import api from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -135,166 +137,189 @@ function Login() {
   return (
     <div className="auth-container">
       <SharedHeader />
-      <div className="auth-card">
-        {step === 'credentials' ? (
-          <>
-            <div className="auth-header">
-              <div className="genz-pill" style={{ marginBottom: '1rem' }}>
-                <span>✦ SECURE 2-FACTOR SIGN IN</span>
-              </div>
-              <h1>Welcome Back</h1>
-              <p>Sign in with your email & password to receive your login code</p>
-            </div>
-
-            <form onSubmit={handleCredentialsSubmit} className="auth-form">
-              <div className="form-group">
-                <label htmlFor="emailOrUsername">Email or Username</label>
-                <input
-                  type="text"
-                  id="emailOrUsername"
-                  name="emailOrUsername"
-                  value={formData.emailOrUsername}
-                  onChange={handleChange}
-                  placeholder="Enter your email or username"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="password">Password</label>
-                <input
-                  type="password"
-                  id="password"
-                  name="password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  placeholder="Enter your password"
-                  required
-                />
-              </div>
-
-              <div className="form-options">
-                <label className="checkbox-label">
-                  <input type="checkbox" defaultChecked />
-                  <span>Remember me</span>
-                </label>
-                <Link to="/forgot-password" className="forgot-link">
-                  Forgot password?
-                </Link>
-              </div>
-
-              {error && <div className="error-message">{error}</div>}
-
-              <button type="submit" className="auth-button" disabled={loading}>
-                {loading ? 'Sending Code...' : 'Continue with OTP →'}
-              </button>
-            </form>
-
-            <div className="auth-footer">
-              <p>
-                Don't have an account?{' '}
-                <Link to="/signup" className="auth-link">
-                  Create Account
-                </Link>
-              </p>
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="auth-header">
-              <div className="genz-pill" style={{ marginBottom: '1rem' }}>
-                <span>✦ TWO-FACTOR VERIFICATION</span>
-              </div>
-              <h1>Enter Login Code</h1>
-              <p>
-                We sent a 6-digit verification code to <br />
-                <strong style={{ color: '#00f5ff' }}>{targetEmail}</strong>
-              </p>
-            </div>
-
-            <form onSubmit={handleOtpSubmit} className="auth-form">
-              <div className="form-group" style={{ textAlign: 'center' }}>
-                <label htmlFor="otp" style={{ alignSelf: 'center', marginBottom: '0.5rem' }}>
-                  6-Digit OTP Code
-                </label>
-                <input
-                  type="text"
-                  id="otp"
-                  name="otp"
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  placeholder="• • • • • •"
-                  maxLength={6}
-                  autoFocus
-                  required
-                  style={{
-                    letterSpacing: '12px',
-                    fontSize: '1.8rem',
-                    fontWeight: '800',
-                    textAlign: 'center',
-                    color: '#00f5ff',
-                    fontFamily: 'monospace',
-                    padding: '1rem'
-                  }}
-                />
-              </div>
-
-              {error && <div className="error-message">{error}</div>}
-              {successMsg && (
-                <div
-                  style={{
-                    padding: '0.85rem 1.25rem',
-                    borderRadius: '14px',
-                    background: 'rgba(0, 245, 160, 0.15)',
-                    border: '1px solid rgba(0, 245, 160, 0.4)',
-                    color: '#00f5a0',
-                    fontSize: '0.9rem',
-                    fontWeight: '600',
-                    textAlign: 'center'
-                  }}
+      <motion.div
+        initial={{ opacity: 0, y: 32, rotateX: 10, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+        style={{ width: '100%', maxWidth: '460px' }}
+      >
+        <Tilt3DCard maxTilt={5} glareColor="rgba(0, 245, 255, 0.16)">
+          <div className="auth-card">
+            <AnimatePresence mode="wait">
+              {step === 'credentials' ? (
+                <motion.div
+                  key="credentials"
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 16 }}
+                  transition={{ duration: 0.22 }}
                 >
-                  {successMsg}
-                </div>
+                  <div className="auth-header">
+                    <div className="genz-pill" style={{ marginBottom: '1rem' }}>
+                      <span>✦ SECURE 2-FACTOR SIGN IN</span>
+                    </div>
+                    <h1>Welcome Back</h1>
+                    <p>Sign in with your email & password to receive your login code</p>
+                  </div>
+
+                  <form onSubmit={handleCredentialsSubmit} className="auth-form">
+                    <div className="form-group">
+                      <label htmlFor="emailOrUsername">Email or Username</label>
+                      <input
+                        type="text"
+                        id="emailOrUsername"
+                        name="emailOrUsername"
+                        value={formData.emailOrUsername}
+                        onChange={handleChange}
+                        placeholder="Enter your email or username"
+                        required
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="password">Password</label>
+                      <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="Enter your password"
+                        required
+                      />
+                    </div>
+
+                    <div className="form-options">
+                      <label className="checkbox-label">
+                        <input type="checkbox" defaultChecked />
+                        <span>Remember me</span>
+                      </label>
+                      <Link to="/forgot-password" className="forgot-link">
+                        Forgot password?
+                      </Link>
+                    </div>
+
+                    {error && <div className="error-message">{error}</div>}
+
+                    <button type="submit" className="auth-button" disabled={loading}>
+                      {loading ? 'Sending Code...' : 'Continue with OTP →'}
+                    </button>
+                  </form>
+
+                  <div className="auth-footer">
+                    <p>
+                      Don't have an account?{' '}
+                      <Link to="/signup" className="auth-link">
+                        Create Account
+                      </Link>
+                    </p>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="otp"
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -16 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  <div className="auth-header">
+                    <div className="genz-pill" style={{ marginBottom: '1rem' }}>
+                      <span>✦ TWO-FACTOR VERIFICATION</span>
+                    </div>
+                    <h1>Enter Login Code</h1>
+                    <p>
+                      We sent a 6-digit verification code to <br />
+                      <strong style={{ color: '#00f5ff' }}>{targetEmail}</strong>
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleOtpSubmit} className="auth-form">
+                    <div className="form-group" style={{ textAlign: 'center' }}>
+                      <label htmlFor="otp" style={{ alignSelf: 'center', marginBottom: '0.5rem' }}>
+                        6-Digit OTP Code
+                      </label>
+                      <input
+                        type="text"
+                        id="otp"
+                        name="otp"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        placeholder="• • • • • •"
+                        maxLength={6}
+                        autoFocus
+                        required
+                        style={{
+                          letterSpacing: '12px',
+                          fontSize: '1.8rem',
+                          fontWeight: '800',
+                          textAlign: 'center',
+                          color: '#00f5ff',
+                          fontFamily: 'monospace',
+                          padding: '1rem'
+                        }}
+                      />
+                    </div>
+
+                    {error && <div className="error-message">{error}</div>}
+                    {successMsg && (
+                      <div
+                        style={{
+                          padding: '0.85rem 1.25rem',
+                          borderRadius: '14px',
+                          background: 'rgba(0, 245, 160, 0.15)',
+                          border: '1px solid rgba(0, 245, 160, 0.4)',
+                          color: '#00f5a0',
+                          fontSize: '0.9rem',
+                          fontWeight: '600',
+                          textAlign: 'center'
+                        }}
+                      >
+                        {successMsg}
+                      </div>
+                    )}
+
+                    <button type="submit" className="auth-button" disabled={loading || otp.length < 6}>
+                      {loading ? 'Verifying...' : 'Verify & Sign In ⚡'}
+                    </button>
+
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem', fontSize: '0.9rem' }}>
+                      <button
+                        type="button"
+                        onClick={() => { setStep('credentials'); setOtp(''); setError(''); setSuccessMsg(''); }}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'rgba(255, 255, 255, 0.65)',
+                          cursor: 'pointer',
+                          fontWeight: '600'
+                        }}
+                      >
+                        ← Back
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleResendOtp}
+                        disabled={resendCooldown > 0 || loading}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: resendCooldown > 0 ? 'rgba(255, 255, 255, 0.4)' : '#00f5ff',
+                          cursor: resendCooldown > 0 ? 'default' : 'pointer',
+                          fontWeight: '700'
+                        }}
+                      >
+                        {resendCooldown > 0 ? `Resend code (${resendCooldown}s)` : 'Resend Code'}
+                      </button>
+                    </div>
+                  </form>
+                </motion.div>
               )}
-
-              <button type="submit" className="auth-button" disabled={loading || otp.length < 6}>
-                {loading ? 'Verifying...' : 'Verify & Sign In ⚡'}
-              </button>
-
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1rem', fontSize: '0.9rem' }}>
-                <button
-                  type="button"
-                  onClick={() => { setStep('credentials'); setOtp(''); setError(''); setSuccessMsg(''); }}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'rgba(255, 255, 255, 0.65)',
-                    cursor: 'pointer',
-                    fontWeight: '600'
-                  }}
-                >
-                  ← Back
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleResendOtp}
-                  disabled={resendCooldown > 0 || loading}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: resendCooldown > 0 ? 'rgba(255, 255, 255, 0.4)' : '#00f5ff',
-                    cursor: resendCooldown > 0 ? 'default' : 'pointer',
-                    fontWeight: '700'
-                  }}
-                >
-                  {resendCooldown > 0 ? `Resend code (${resendCooldown}s)` : 'Resend Code'}
-                </button>
-              </div>
-            </form>
-          </>
-        )}
-      </div>
+            </AnimatePresence>
+          </div>
+        </Tilt3DCard>
+      </motion.div>
     </div>
   );
 }

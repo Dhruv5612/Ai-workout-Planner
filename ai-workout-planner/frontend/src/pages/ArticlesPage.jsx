@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import SharedHeader from '../components/SharedHeader';
+import { Tilt3DCard } from '../components/motion/MotionPrimitives';
 import './ArticlesPage.css';
 
 const ArticlesPage = () => {
@@ -167,40 +169,49 @@ const ArticlesPage = () => {
         </div>
 
         <div className="articles-grid">
-          {filteredArticles.map(article => (
-            <article key={article.id} className="article-card glass-panel">
-              <div className="article-top-bar">
-                <span className="article-category-badge">
-                  {categories.find(cat => cat.id === article.category)?.name || article.category}
-                </span>
-                <span className="read-time-pill">{article.readTime}</span>
-              </div>
-              
-              <div className="article-body">
-                <h2 className="article-title">{article.title}</h2>
-                <p className="article-excerpt">{article.excerpt}</p>
-                
-                <div className="article-author-row">
-                  <div className="author-circle">{article.author.charAt(0)}</div>
-                  <div className="author-info">
-                    <span className="author-name">{article.author}</span>
-                    <span className="article-date">{formatDate(article.date)}</span>
+          {filteredArticles.map((article, idx) => (
+            <motion.div
+              key={article.id}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: 'spring', stiffness: 200, damping: 22, delay: Math.min(idx * 0.05, 0.3) }}
+            >
+              <Tilt3DCard maxTilt={7} glareColor="rgba(157, 78, 221, 0.16)">
+                <article className="article-card glass-panel">
+                  <div className="article-top-bar">
+                    <span className="article-category-badge">
+                      {categories.find(cat => cat.id === article.category)?.name || article.category}
+                    </span>
+                    <span className="read-time-pill">{article.readTime}</span>
                   </div>
-                </div>
+                  
+                  <div className="article-body depth-layer-1">
+                    <h2 className="article-title">{article.title}</h2>
+                    <p className="article-excerpt">{article.excerpt}</p>
+                    
+                    <div className="article-author-row">
+                      <div className="author-circle">{article.author.charAt(0)}</div>
+                      <div className="author-info">
+                        <span className="author-name">{article.author}</span>
+                        <span className="article-date">{formatDate(article.date)}</span>
+                      </div>
+                    </div>
 
-                <div className="article-tags">
-                  {article.tags.map((tag, index) => (
-                    <span key={index} className="tag-pill">#{tag}</span>
-                  ))}
-                </div>
+                    <div className="article-tags">
+                      {article.tags.map((tag, index) => (
+                        <span key={index} className="tag-pill">#{tag}</span>
+                      ))}
+                    </div>
 
-                <div className="article-engagement-bar">
-                  <span className="engagement-pill">❤️ {article.likes}</span>
-                  <span className="engagement-pill">💬 {article.comments}</span>
-                  <span className="read-more-link">Read Drop →</span>
-                </div>
-              </div>
-            </article>
+                    <div className="article-engagement-bar">
+                      <span className="engagement-pill">❤️ {article.likes}</span>
+                      <span className="engagement-pill">💬 {article.comments}</span>
+                      <span className="read-more-link">Read Drop →</span>
+                    </div>
+                  </div>
+                </article>
+              </Tilt3DCard>
+            </motion.div>
           ))}
         </div>
 
